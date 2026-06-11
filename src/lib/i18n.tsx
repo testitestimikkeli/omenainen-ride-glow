@@ -1,0 +1,155 @@
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+
+export const translations = {
+  fi: {
+    nav_home: "Etusivu",
+    nav_fleet: "Kalusto",
+    nav_pricing: "Hinnasto",
+    nav_contact: "Yhteystiedot",
+    hero_eyebrow: "Kymenlaakso · 24/7",
+    hero_title: "Luotettavaa taksipalvelua Kymenlaaksossa",
+    hero_subtitle:
+      "Laadukas kalusto ja ammattitaitoiset kuljettajat Kotkan ja Kouvolan alueella ympäri vuorokauden. Olemme osa Let's Go -perhettä.",
+    cta_standard: "Tilaa taksi",
+    cta_kela: "Kela-taksi",
+    cta_standard_full: "Tilaa taksi: 040 350 15 15",
+    cta_kela_full: "Kela-taksi: 0800 415 750",
+    trust_strong: "Suomen Vahvimmat Hopea 2025",
+    trust_partner: "Luotettava Kumppani 2.0",
+    trust_letsgo: "Let's Go Taksi -perhettä",
+    trust_24h: "Palvelua 24/7",
+    services_title: "Palvelumme",
+    services_sub: "Räätälöityjä kuljetuksia jokaiseen tarpeeseen.",
+    srv_standard_title: "Henkilöautot ja Farmarit",
+    srv_standard_desc:
+      "Premium-luokan kyytiä arkeen ja juhlaan. Musta Volvo S90 ja tilavat Skoda Octaviat.",
+    srv_access_title: "Esteettömät ja Paarikuljetukset",
+    srv_access_desc:
+      "Pyörätuoli- ja paaritaksit turvalliseen liikkumiseen. Ford Connect (5+1) ja MB 316 (paari / 2x pyörätuoli).",
+    srv_kela_title: "Kela-kuljetukset",
+    srv_kela_desc:
+      "Tilaa maksutta 0800 415 750. Muista mainita toivomasi auton numero (esim. 8417, 8428, 8430, 8437, 8449). Välityspalvelu: 0ride.",
+    fleet_title: "Monipuolinen Kalustomme",
+    fleet_sub: "Tyylikkäitä premium-autoja sekä esteettömiä erikoiskalustoja.",
+    pricing_title: "Hinnasto",
+    pricing_sub: "Selkeät hinnat — ei piilokuluja.",
+    price_base_day: "Lähtömaksu (Ark. 07–18)",
+    price_base_night: "Lähtömaksu (Muulloin)",
+    price_km_day: "Kilometrihinta (päivä)",
+    price_km_night: "Kilometrihinta (yö)",
+    price_time_day: "Aikahinta (päivä)",
+    price_time_night: "Aikahinta (yö)",
+    price_addons: "Lisämaksut",
+    addon_wheelchair: "Pyörätuoliavustus",
+    addon_stairs: "Porrasavustus",
+    addon_stretcher: "Paariavustus",
+    addon_animal: "Eläinlisä",
+    addon_luggage: "Isot tavarat",
+    addon_wait: "Odotusmaksu",
+    price_fixed: "Kiinteä hinta voidaan sopia kuljettajan kanssa ennen matkaa.",
+    contact_title: "Ota Yhteyttä",
+    contact_sub: "Soita, lähetä viestiä tai poikkea toimipisteellämme.",
+    contact_phone: "Puhelin",
+    contact_email: "Sähköposti",
+    contact_kotka: "Kotka",
+    contact_kouvola: "Kouvola",
+    contact_billing: "Laskutustiedot",
+    contact_billing_op: "Verkkolaskuosoite",
+    contact_billing_ovt: "OVT",
+    contact_billing_op_label: "Operaattori",
+    intranet: "Kuljettajien Intranet",
+    footer_rights: "Kaikki oikeudet pidätetään.",
+    footer_tag: "Premium-taksipalvelua Kymenlaaksossa.",
+    available_now: "Saatavilla nyt",
+  },
+  en: {
+    nav_home: "Home",
+    nav_fleet: "Fleet",
+    nav_pricing: "Pricing",
+    nav_contact: "Contact",
+    hero_eyebrow: "Kymenlaakso · 24/7",
+    hero_title: "Reliable taxi service in Kymenlaakso",
+    hero_subtitle:
+      "High-quality fleet and professional drivers across Kotka and Kouvola, around the clock. Part of the Let's Go family.",
+    cta_standard: "Book a Taxi",
+    cta_kela: "Kela Taxi",
+    cta_standard_full: "Book a Taxi: 040 350 15 15",
+    cta_kela_full: "Kela Taxi: 0800 415 750",
+    trust_strong: "Strongest in Finland Silver 2025",
+    trust_partner: "Reliable Partner 2.0",
+    trust_letsgo: "Member of Let's Go Taksi",
+    trust_24h: "Service 24/7",
+    services_title: "Our Services",
+    services_sub: "Tailored transport for every need.",
+    srv_standard_title: "Sedans & Estates",
+    srv_standard_desc:
+      "Premium rides for everyday and special occasions. Black Volvo S90 and spacious Skoda Octavias.",
+    srv_access_title: "Accessible & Stretcher Transport",
+    srv_access_desc:
+      "Wheelchair and stretcher accessible vehicles for safe transit. Ford Connect (5+1) and MB 316 (stretcher / 2x wheelchair).",
+    srv_kela_title: "Kela (Medical) Transport",
+    srv_kela_desc:
+      "Order toll-free at 0800 415 750. Remember to mention your preferred car number (e.g. 8417, 8428, 8430, 8437, 8449). Dispatch: 0ride.",
+    fleet_title: "Our Versatile Fleet",
+    fleet_sub: "Stylish premium cars and specialized accessible vehicles.",
+    pricing_title: "Pricing",
+    pricing_sub: "Clear pricing — no hidden fees.",
+    price_base_day: "Base Fare (Mon–Fri 07–18)",
+    price_base_night: "Base Fare (Other times)",
+    price_km_day: "Per kilometre (day)",
+    price_km_night: "Per kilometre (night)",
+    price_time_day: "Per minute (day)",
+    price_time_night: "Per minute (night)",
+    price_addons: "Add-ons",
+    addon_wheelchair: "Wheelchair assistance",
+    addon_stairs: "Stair assistance",
+    addon_stretcher: "Stretcher assistance",
+    addon_animal: "Pet surcharge",
+    addon_luggage: "Large luggage",
+    addon_wait: "Waiting fee",
+    price_fixed: "A fixed price can be agreed with the driver before the trip.",
+    contact_title: "Contact Us",
+    contact_sub: "Call, email, or visit one of our locations.",
+    contact_phone: "Phone",
+    contact_email: "Email",
+    contact_kotka: "Kotka",
+    contact_kouvola: "Kouvola",
+    contact_billing: "Billing Information",
+    contact_billing_op: "E-invoice address",
+    contact_billing_ovt: "OVT",
+    contact_billing_op_label: "Operator",
+    intranet: "Driver Intranet",
+    footer_rights: "All rights reserved.",
+    footer_tag: "Premium taxi service in Kymenlaakso.",
+    available_now: "Available now",
+  },
+} as const;
+
+export type Lang = keyof typeof translations;
+export type TKey = keyof typeof translations.fi;
+
+type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (k: TKey) => string };
+const I18nContext = createContext<Ctx | null>(null);
+
+export function I18nProvider({ children }: { children: ReactNode }) {
+  const [lang, setLangState] = useState<Lang>("fi");
+
+  useEffect(() => {
+    const stored = typeof window !== "undefined" ? localStorage.getItem("lang") : null;
+    if (stored === "fi" || stored === "en") setLangState(stored);
+  }, []);
+
+  const setLang = (l: Lang) => {
+    setLangState(l);
+    if (typeof window !== "undefined") localStorage.setItem("lang", l);
+  };
+
+  const t = (k: TKey) => translations[lang][k] ?? k;
+  return <I18nContext.Provider value={{ lang, setLang, t }}>{children}</I18nContext.Provider>;
+}
+
+export function useI18n() {
+  const ctx = useContext(I18nContext);
+  if (!ctx) throw new Error("useI18n must be used within I18nProvider");
+  return ctx;
+}
