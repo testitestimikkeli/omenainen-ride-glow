@@ -76,7 +76,7 @@ function HomePage() {
             alt="Musta Volvo S90 taksi Kymenlaaksossa yöllä"
             width={1920}
             height={1280}
-            className="h-full w-full object-cover opacity-70"
+            className="h-full w-full object-cover opacity-85"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/70 to-background" />
           <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-background/20 to-transparent" />
