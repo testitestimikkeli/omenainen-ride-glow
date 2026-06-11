@@ -1,0 +1,154 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { Phone, Mail, MapPin, FileText, Lock } from "lucide-react";
+import { SiteLayout, Section, FadeIn } from "@/components/SiteLayout";
+import { useI18n } from "@/lib/i18n";
+
+export const Route = createFileRoute("/contact")({
+  head: () => ({
+    meta: [
+      { title: "Yhteystiedot — Omenaisen Taksit" },
+      {
+        name: "description",
+        content:
+          "Soita 040 350 15 15 tai Kela-taksi 0800 415 750. Toimipisteet Kotkassa ja Kouvolassa.",
+      },
+    ],
+  }),
+  component: ContactPage,
+});
+
+function ContactPage() {
+  const { t } = useI18n();
+  return (
+    <SiteLayout>
+      <Section>
+        <FadeIn>
+          <p className="text-sm font-semibold uppercase tracking-widest text-primary">
+            {t("nav_contact")}
+          </p>
+          <h1 className="mt-3 max-w-2xl text-5xl font-extrabold tracking-tight sm:text-6xl">
+            {t("contact_title")}
+          </h1>
+          <p className="mt-4 max-w-2xl text-muted-foreground">{t("contact_sub")}</p>
+        </FadeIn>
+
+        <div className="mt-14 grid gap-5 md:grid-cols-2">
+          <FadeIn>
+            <a
+              href="tel:0403501515"
+              className="glass group block rounded-3xl p-7 transition-all hover:-translate-y-1 hover:glow-primary"
+            >
+              <span className="inline-grid h-12 w-12 place-items-center rounded-xl bg-primary/15 text-primary">
+                <Phone className="h-6 w-6" />
+              </span>
+              <div className="mt-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                Tilaa taksi
+              </div>
+              <div className="mt-1 text-3xl font-extrabold tracking-tight text-foreground">
+                040 350 15 15
+              </div>
+            </a>
+          </FadeIn>
+
+          <FadeIn delay={0.05}>
+            <a
+              href="tel:0800415750"
+              className="glass group block rounded-3xl p-7 transition-all hover:-translate-y-1 hover:glow-kela"
+            >
+              <span className="inline-grid h-12 w-12 place-items-center rounded-xl bg-kela/15 text-kela">
+                <Phone className="h-6 w-6" />
+              </span>
+              <div className="mt-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                Kela-taksi (maksuton)
+              </div>
+              <div className="mt-1 text-3xl font-extrabold tracking-tight text-foreground">
+                0800 415 750
+              </div>
+            </a>
+          </FadeIn>
+
+          <FadeIn delay={0.1}>
+            <a
+              href="mailto:kyyti@taksi.omenainen.fi"
+              className="glass group flex items-center gap-4 rounded-3xl p-7 transition-all hover:-translate-y-1"
+            >
+              <span className="grid h-12 w-12 place-items-center rounded-xl bg-primary/15 text-primary">
+                <Mail className="h-6 w-6" />
+              </span>
+              <div>
+                <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                  {t("contact_email")}
+                </div>
+                <div className="mt-1 text-lg font-bold">kyyti@taksi.omenainen.fi</div>
+              </div>
+            </a>
+          </FadeIn>
+
+          <FadeIn delay={0.15}>
+            <div className="glass rounded-3xl p-7">
+              <span className="inline-grid h-12 w-12 place-items-center rounded-xl bg-primary/15 text-primary">
+                <MapPin className="h-6 w-6" />
+              </span>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <div>
+                  <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                    {t("contact_kotka")}
+                  </div>
+                  <div className="mt-1 font-semibold">Takojantie 23</div>
+                </div>
+                <div>
+                  <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                    {t("contact_kouvola")}
+                  </div>
+                  <div className="mt-1 font-semibold">Puhjontie 17 A 17</div>
+                </div>
+              </div>
+            </div>
+          </FadeIn>
+        </div>
+
+        <FadeIn delay={0.2}>
+          <div className="glass mt-6 rounded-3xl p-7">
+            <div className="flex items-center gap-3">
+              <span className="grid h-11 w-11 place-items-center rounded-xl bg-primary/15 text-primary">
+                <FileText className="h-5 w-5" />
+              </span>
+              <h2 className="text-lg font-bold">{t("contact_billing")}</h2>
+            </div>
+            <div className="mt-5 grid gap-4 sm:grid-cols-3">
+              <div>
+                <div className="text-xs uppercase tracking-widest text-muted-foreground">
+                  {t("contact_billing_op_label")}
+                </div>
+                <div className="mt-1 font-mono text-base font-semibold">Maventa</div>
+              </div>
+              <div>
+                <div className="text-xs uppercase tracking-widest text-muted-foreground">
+                  {t("contact_billing_op")}
+                </div>
+                <div className="mt-1 font-mono text-base font-semibold">003711352079</div>
+              </div>
+              <div>
+                <div className="text-xs uppercase tracking-widest text-muted-foreground">
+                  {t("contact_billing_ovt")}
+                </div>
+                <div className="mt-1 font-mono text-base font-semibold">003721291126</div>
+              </div>
+            </div>
+          </div>
+        </FadeIn>
+
+        <FadeIn delay={0.25}>
+          <div className="mt-10 flex justify-center">
+            <a
+              href="#"
+              className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-xs font-semibold text-muted-foreground hover:bg-white/5 hover:text-foreground"
+            >
+              <Lock className="h-3.5 w-3.5" /> {t("intranet")}
+            </a>
+          </div>
+        </FadeIn>
+      </Section>
+    </SiteLayout>
+  );
+}
