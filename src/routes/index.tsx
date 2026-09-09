@@ -6,7 +6,7 @@ import {
   Accessibility,
   HeartPulse,
   ShieldCheck,
-  Award,
+  
   Star,
   Clock,
   ArrowRight,
@@ -226,31 +226,6 @@ function HomePage() {
         </FadeIn>
       </Section>
 
-      {/* AWARDS */}
-      <Section>
-        <FadeIn>
-          <div className="grid gap-6 rounded-3xl md:grid-cols-2">
-            <div className="glass flex items-center gap-5 rounded-3xl p-6">
-              <Award className="h-12 w-12 text-primary" />
-              <div>
-                <div className="text-lg font-bold">Suomen Vahvimmat — Hopea 2025</div>
-                <p className="text-sm text-muted-foreground">
-                  Tunnustus vakaasta taloudesta ja luotettavasta liiketoiminnasta.
-                </p>
-              </div>
-            </div>
-            <div className="glass flex items-center gap-5 rounded-3xl p-6">
-              <ShieldCheck className="h-12 w-12 text-primary" />
-              <div>
-                <div className="text-lg font-bold">Luotettava Kumppani 2.0</div>
-                <p className="text-sm text-muted-foreground">
-                  Tilaajavastuun mukainen, vastuullinen taksiyrittäjä.
-                </p>
-              </div>
-            </div>
-          </div>
-        </FadeIn>
-      </Section>
 
       {/* PRICING PREVIEW */}
       <Section>
