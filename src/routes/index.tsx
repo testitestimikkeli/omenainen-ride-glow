@@ -11,6 +11,8 @@ import {
   Clock,
   ArrowRight,
   CheckCircle2,
+  Sun,
+  Moon,
 } from "lucide-react";
 import { SiteLayout, Section, FadeIn } from "@/components/SiteLayout";
 import { useI18n } from "@/lib/i18n";
@@ -220,6 +222,85 @@ function HomePage() {
                 </div>
               ))}
             </div>
+          </div>
+        </FadeIn>
+      </Section>
+
+      {/* PRICING PREVIEW */}
+      <Section>
+        <FadeIn>
+          <p className="text-sm font-semibold uppercase tracking-widest text-primary">
+            {t("nav_pricing")}
+          </p>
+          <h2 className="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">
+            {t("price_preview_title")}
+          </h2>
+          <p className="mt-3 max-w-xl text-muted-foreground">{t("price_preview_sub")}</p>
+        </FadeIn>
+
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          {[
+            {
+              icon: Sun,
+              label: t("price_day_label"),
+              note: t("price_day_note"),
+              kela: false,
+              rows: [
+                [t("price_base_day"), "5,20 €"],
+                [t("price_km_day"), "1,25 €/km"],
+                [t("price_time_day"), "0,89 €/min"],
+              ],
+            },
+            {
+              icon: Moon,
+              label: t("price_night_label"),
+              note: t("price_night_note"),
+              kela: true,
+              rows: [
+                [t("price_base_night"), "8,30 €"],
+                [t("price_km_night"), "2,01 €/km"],
+                [t("price_time_night"), "0,38 €/min"],
+              ],
+            },
+          ].map((c, i) => (
+            <FadeIn key={c.label} delay={i * 0.1}>
+              <div className="glass h-full rounded-3xl p-7 transition-all hover:-translate-y-1">
+                <div className="mb-5 flex items-center gap-3">
+                  <span
+                    className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${
+                      c.kela ? "bg-kela/15 text-kela" : "bg-primary/15 text-primary"
+                    }`}
+                  >
+                    <c.icon className="h-5 w-5" />
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="truncate text-lg font-bold">{c.label}</h3>
+                    <p className="text-xs text-muted-foreground">{c.note}</p>
+                  </div>
+                </div>
+                {c.rows.map(([label, value]) => (
+                  <div
+                    key={label}
+                    className="flex items-center justify-between gap-4 border-b border-white/5 py-3 last:border-0"
+                  >
+                    <span className="text-sm text-muted-foreground">{label}</span>
+                    <span className="font-mono text-base font-bold">{value}</span>
+                  </div>
+                ))}
+              </div>
+            </FadeIn>
+          ))}
+        </div>
+
+        <FadeIn delay={0.2}>
+          <div className="mt-8 flex justify-center">
+            <Link
+              to="/pricing"
+              className="group inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-6 py-3 text-sm font-bold text-primary transition-all hover:bg-primary/20 hover:glow-primary"
+            >
+              {t("price_view_all")}
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
           </div>
         </FadeIn>
       </Section>
