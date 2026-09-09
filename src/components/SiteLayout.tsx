@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
-import { Apple, Lock, Menu, Phone, X, MapPin, Mail } from "lucide-react";
+import { Apple, Menu, Phone, X, MapPin, Mail } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useI18n, type Lang } from "@/lib/i18n";
 
@@ -65,13 +65,6 @@ function Navbar() {
 
         <div className="flex items-center gap-2">
           <LangToggle />
-          <Link
-            to="/contact"
-            className="hidden h-9 w-9 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-white/10 hover:text-foreground md:grid"
-            title={t("intranet")}
-          >
-            <Lock className="h-4 w-4" />
-          </Link>
           <button
             className="grid h-9 w-9 place-items-center rounded-full text-foreground md:hidden"
             onClick={() => setOpen((v) => !v)}
@@ -187,9 +180,7 @@ function Footer() {
       </div>
       <div className="mx-auto mt-12 flex max-w-6xl flex-wrap items-center justify-between gap-3 border-t border-white/5 pt-6 text-xs text-muted-foreground">
         <p>© {new Date().getFullYear()} Omenaisen Taksit. {t("footer_rights")}</p>
-        <a href="#" className="inline-flex items-center gap-1.5 opacity-60 hover:text-primary hover:opacity-100">
-          <Lock className="h-3 w-3" /> {t("intranet")}
-        </a>
+
       </div>
     </footer>
   );
