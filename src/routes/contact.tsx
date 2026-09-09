@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Phone, Mail, MapPin, FileText, Lock } from "lucide-react";
+import { Phone, Mail, MapPin, FileText } from "lucide-react";
 import { SiteLayout, Section, FadeIn } from "@/components/SiteLayout";
 import { useI18n } from "@/lib/i18n";
 
@@ -138,16 +138,6 @@ function ContactPage() {
           </div>
         </FadeIn>
 
-        <FadeIn delay={0.25}>
-          <div className="mt-10 flex justify-center">
-            <a
-              href="#"
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-xs font-semibold text-muted-foreground hover:bg-white/5 hover:text-foreground"
-            >
-              <Lock className="h-3.5 w-3.5" /> {t("intranet")}
-            </a>
-          </div>
-        </FadeIn>
       </Section>
     </SiteLayout>
   );
