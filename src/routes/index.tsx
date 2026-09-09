@@ -6,7 +6,7 @@ import {
   Accessibility,
   HeartPulse,
   ShieldCheck,
-  Award,
+  
   Star,
   Clock,
   ArrowRight,
