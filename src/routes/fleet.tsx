@@ -4,12 +4,11 @@ import { SiteLayout, Section, FadeIn } from "@/components/SiteLayout";
 import { useI18n } from "@/lib/i18n";
 import volvo from "@/assets/fleet-volvo.jpg";
 import octaviaAsset from "@/assets/fleet-octavia.jpg.asset.json";
-import octaviaBlueAsset from "@/assets/fleet-octavia-blue.jpg.asset.json";
+import octaviaBlue from "@/assets/fleet-octavia-blue-wide.jpg";
 import ford from "@/assets/fleet-ford.jpg";
 import mb from "@/assets/fleet-mb316.jpg";
 
 const octavia = octaviaAsset.url;
-const octaviaBlue = octaviaBlueAsset.url;
 
 export const Route = createFileRoute("/fleet")({
   head: () => ({
@@ -53,7 +52,7 @@ function FleetPage() {
       tag: "Farmari · Tummansininen",
       seats: "1+4",
       icon: Briefcase,
-      pos: "50% 100%",
+      pos: "50% 50%",
       desc: "Sama tilava Octavia-farmari tummansinisenä. Runsas tavaratila ja mukava matka – arkikuljetuksiin ja matkatavaroille.",
     },
     {
