@@ -4,10 +4,11 @@ import { SiteLayout, Section, FadeIn } from "@/components/SiteLayout";
 import { useI18n } from "@/lib/i18n";
 import volvo from "@/assets/fleet-volvo.jpg";
 import octaviaAsset from "@/assets/fleet-octavia.jpg.asset.json";
-
-const octavia = octaviaAsset.url;
+import octaviaBlue from "@/assets/fleet-octavia-blue-wide.jpg";
 import ford from "@/assets/fleet-ford.jpg";
 import mb from "@/assets/fleet-mb316.jpg";
+
+const octavia = octaviaAsset.url;
 
 export const Route = createFileRoute("/fleet")({
   head: () => ({
@@ -16,7 +17,7 @@ export const Route = createFileRoute("/fleet")({
       {
         name: "description",
         content:
-          "Tutustu kalustomme: Volvo S90, Skoda Octavia, Ford Connect ja Mercedes-Benz 316 — esteetön ja paaritaksi.",
+          "Tutustu kalustomme: Volvo S90, Skoda Octavia valkoisena ja tummansinisenä, Ford Connect ja Mercedes-Benz 316 — esteetön ja paaritaksi.",
       },
     ],
   }),
@@ -33,15 +34,26 @@ function FleetPage() {
       tag: "Premium · Musta sedan",
       seats: "1+4",
       icon: Briefcase,
+      pos: "50% 50%",
       desc: "Tyylikäs ja äänetön premium-luokan sedan – täydellinen liikematkoille ja erikoistilaisuuksiin.",
     },
     {
       img: octavia,
       name: "Skoda Octavia",
-      tag: "Farmari · Valkoinen & Tummansininen",
+      tag: "Farmari · Valkoinen",
       seats: "1+4",
       icon: Briefcase,
+      pos: "50% 50%",
       desc: "Tilava farmari runsaalla tavaratilalla. Mukava arkikuljetuksiin ja matkatavaroille.",
+    },
+    {
+      img: octaviaBlue,
+      name: "Skoda Octavia",
+      tag: "Farmari · Tummansininen",
+      seats: "1+4",
+      icon: Briefcase,
+      pos: "50% 50%",
+      desc: "Sama tilava Octavia-farmari tummansinisenä. Runsas tavaratila ja mukava matka – arkikuljetuksiin ja matkatavaroille.",
     },
     {
       img: ford,
@@ -49,6 +61,7 @@ function FleetPage() {
       tag: "Esteetön · Pieni",
       seats: "5+1 / 6 hlö",
       icon: Accessibility,
+      pos: "50% 50%",
       desc: "Pienempi esteetön taksi: 6 paikkaa tai 5 paikkaa + 1 pyörätuoli.",
     },
     {
@@ -57,6 +70,7 @@ function FleetPage() {
       tag: "Esteetön · Paari / 2x pyörätuoli",
       seats: "Paari + saattajat",
       icon: HeartPulse,
+      pos: "50% 50%",
       desc: "Suurempi esteetön kuljetuskalusto: paari tai kaksi pyörätuolia.",
     },
   ];
@@ -76,15 +90,16 @@ function FleetPage() {
 
         <div className="mt-14 grid gap-6 md:grid-cols-2">
           {cars.map((c, i) => (
-            <FadeIn key={c.name} delay={i * 0.08}>
+            <FadeIn key={`${c.name}-${c.tag}`} delay={i * 0.08}>
               <article className="glass group h-full overflow-hidden rounded-3xl transition-all hover:-translate-y-1 hover:glow-primary">
                 <div className="relative aspect-[16/10] overflow-hidden bg-card">
                   <img
                     src={c.img}
-                    alt={c.name}
+                    alt={`${c.name}, ${c.tag}`}
                     loading="lazy"
                     width={1280}
                     height={896}
+                    style={{ objectPosition: c.pos }}
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-card/90 via-card/20 to-transparent" />
