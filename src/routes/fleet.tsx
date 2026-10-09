@@ -3,7 +3,9 @@ import { Users, Accessibility, HeartPulse, Briefcase } from "lucide-react";
 import { SiteLayout, Section, FadeIn } from "@/components/SiteLayout";
 import { useI18n } from "@/lib/i18n";
 import volvo from "@/assets/fleet-volvo.jpg";
-import octavia from "@/assets/fleet-octavia.jpg";
+import octaviaAsset from "@/assets/fleet-octavia.jpg.asset.json";
+
+const octavia = octaviaAsset.url;
 import ford from "@/assets/fleet-ford.jpg";
 import mb from "@/assets/fleet-mb316.jpg";
 
