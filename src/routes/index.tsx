@@ -78,11 +78,11 @@ function HomePage() {
             alt="Valkoinen Skoda Octavia -taksi iltahämärässä"
             width={1448}
             height={1086}
-            className="h-full w-full object-cover opacity-75"
+            className="h-full w-full object-cover opacity-90"
           />
-          <div className="absolute inset-0 bg-background/20" />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/45 via-background/70 to-background" />
-          <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/45 via-45% to-transparent to-85%" />
+          <div className="absolute inset-0 bg-background/10" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/60 to-background" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/55 via-45% to-transparent to-85%" />
         </motion.div>
 
         <div className="relative mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-center px-4 pt-32">
