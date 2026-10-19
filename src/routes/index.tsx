@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { SiteLayout, Section, FadeIn } from "@/components/SiteLayout";
 import { useI18n } from "@/lib/i18n";
-import heroImg from "@/assets/hero-car.jpg";
+import heroAsset from "@/assets/hero-octavia.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -74,14 +74,15 @@ function HomePage() {
           className="absolute inset-0"
         >
           <img
-            src={heroImg}
-            alt="Taksi Kymenlaaksossa yöllä"
-            width={1920}
-            height={1280}
-            className="h-full w-full object-cover opacity-85"
+            src={heroAsset.url}
+            alt="Valkoinen Skoda Octavia -taksi iltahämärässä"
+            width={1448}
+            height={1086}
+            className="h-full w-full object-cover opacity-75"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/70 to-background" />
-          <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-background/20 to-transparent" />
+          <div className="absolute inset-0 bg-background/35" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-background/75 to-background" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background/85 via-background/40 to-transparent" />
         </motion.div>
 
         <div className="relative mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-center px-4 pt-32">
