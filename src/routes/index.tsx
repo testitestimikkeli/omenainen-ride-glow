@@ -84,11 +84,11 @@ function HomePage() {
             alt="Valkoinen Skoda Octavia -taksi iltahämärässä"
             width={1448}
             height={1086}
-            className="absolute inset-x-0 top-1/2 h-[60svh] w-full -translate-y-1/2 object-cover opacity-90 [mask-image:linear-gradient(to_bottom,transparent,black_22%,black_78%,transparent)] md:inset-0 md:h-full md:translate-y-0 md:[mask-image:none]"
+            className="absolute inset-x-0 top-1/2 h-[54svh] w-full -translate-y-1/2 object-cover opacity-90 [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_82%,transparent)] md:inset-0 md:h-full md:translate-y-0 md:[mask-image:none]"
           />
           <div className="absolute inset-0 bg-background/10" />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/60 to-background" />
-          <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/55 via-45% to-transparent to-85%" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/60 to-background max-md:from-background/25 max-md:via-background/45" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/55 via-45% to-transparent to-85% max-md:from-background/85 max-md:via-background/45" />
         </motion.div>
 
         <div className="relative mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-center px-4 pt-32">
