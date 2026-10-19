@@ -7,6 +7,7 @@
 - [x] Use FPO-250-2.jpeg as the front-page hero picture, dimmed so text stays readable
 - [x] Use the uploaded image as the navbar logo, logo only with the background removed
 - [x] Verify build + preview after the logo swap
+- [x] Zoom the front-page hero out on mobile so more of the car shows (blurred backdrop fills the rest, desktop unchanged)
 
 Awaiting user:
 - Whether to remove the "Gammelstads Taxi" sticker and phone number from the hero / white Octavia photo (now prominent on the front page)
