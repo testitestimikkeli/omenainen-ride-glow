@@ -1,14 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Users, Accessibility, HeartPulse, Briefcase } from "lucide-react";
+import { Users, Accessibility, Briefcase } from "lucide-react";
 import { SiteLayout, Section, FadeIn } from "@/components/SiteLayout";
 import { useI18n } from "@/lib/i18n";
-import volvo from "@/assets/fleet-volvo.jpg";
 import octaviaAsset from "@/assets/fleet-octavia.jpg.asset.json";
 import octaviaBlue from "@/assets/fleet-octavia-blue-wide.jpg";
-import ford from "@/assets/fleet-ford.jpg";
-import mb from "@/assets/fleet-mb316.jpg";
+import fordAsset from "@/assets/fleet-ford-connect.jpg.asset.json";
 
 const octavia = octaviaAsset.url;
+const ford = fordAsset.url;
 
 export const Route = createFileRoute("/fleet")({
   head: () => ({
@@ -17,7 +16,7 @@ export const Route = createFileRoute("/fleet")({
       {
         name: "description",
         content:
-          "Tutustu kalustomme: Volvo S90, Skoda Octavia valkoisena ja tummansinisenä, Ford Connect ja Mercedes-Benz 316 — esteetön ja paaritaksi.",
+          "Tutustu kalustomme: Skoda Octavia -farmarit valkoisena ja tummansinisenä sekä esteetön Ford Connect — 6 paikkaa tai 5 paikkaa + pyörätuoli.",
       },
     ],
   }),
@@ -28,15 +27,6 @@ function FleetPage() {
   const { t } = useI18n();
 
   const cars = [
-    {
-      img: volvo,
-      name: "Volvo S90",
-      tag: "Premium · Musta sedan",
-      seats: "1+4",
-      icon: Briefcase,
-      pos: "50% 50%",
-      desc: "Tyylikäs ja äänetön premium-luokan sedan – täydellinen liikematkoille ja erikoistilaisuuksiin.",
-    },
     {
       img: octavia,
       name: "Skoda Octavia",
@@ -64,15 +54,6 @@ function FleetPage() {
       pos: "50% 50%",
       desc: "Pienempi esteetön taksi: 6 paikkaa tai 5 paikkaa + 1 pyörätuoli.",
     },
-    {
-      img: mb,
-      name: "Mercedes-Benz 316",
-      tag: "Esteetön · Paari / 2x pyörätuoli",
-      seats: "Paari + saattajat",
-      icon: HeartPulse,
-      pos: "50% 50%",
-      desc: "Suurempi esteetön kuljetuskalusto: paari tai kaksi pyörätuolia.",
-    },
   ];
 
   return (
@@ -88,7 +69,7 @@ function FleetPage() {
           <p className="mt-4 max-w-2xl text-muted-foreground">{t("fleet_sub")}</p>
         </FadeIn>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
+        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {cars.map((c, i) => (
             <FadeIn key={`${c.name}-${c.tag}`} delay={i * 0.08}>
               <article className="glass group h-full overflow-hidden rounded-3xl transition-all hover:-translate-y-1 hover:glow-primary">
@@ -98,7 +79,7 @@ function FleetPage() {
                     alt={`${c.name}, ${c.tag}`}
                     loading="lazy"
                     width={1280}
-                    height={896}
+                    height={800}
                     style={{ objectPosition: c.pos }}
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
