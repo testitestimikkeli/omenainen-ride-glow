@@ -22,10 +22,10 @@ export const translations = {
     services_sub: "Räätälöityjä kuljetuksia jokaiseen tarpeeseen.",
     srv_standard_title: "Henkilöautot ja Farmarit",
     srv_standard_desc:
-      "Premium-luokan kyytiä arkeen ja juhlaan. Musta Volvo S90 ja tilavat Skoda Octaviat.",
+      "Premium-luokan kyytiä arkeen ja juhlaan. Tilavat Skoda Octavia -farmarit valkoisena ja tummansinisenä.",
     srv_access_title: "Esteettömät ja Paarikuljetukset",
     srv_access_desc:
-      "Pyörätuoli- ja paaritaksit turvalliseen liikkumiseen. Ford Connect (5+1) ja MB 316 (paari / 2x pyörätuoli).",
+      "Pyörätuoli- ja paaritaksit turvalliseen liikkumiseen. Ford Connect (5+1): 6 paikkaa tai 5 paikkaa + 1 pyörätuoli.",
     srv_kela_title: "Kela-kuljetukset",
     srv_kela_desc:
       "Tilaa maksutta 0800 415 750. Muista mainita toivomasi auton numero (esim. 8417, 8428, 8430, 8437, 8449). Välityspalvelu: 0ride.",
@@ -89,10 +89,10 @@ export const translations = {
     services_sub: "Tailored transport for every need.",
     srv_standard_title: "Sedans & Estates",
     srv_standard_desc:
-      "Premium rides for everyday and special occasions. Black Volvo S90 and spacious Skoda Octavias.",
+      "Premium rides for everyday and special occasions. Spacious Skoda Octavia estates in white and dark blue.",
     srv_access_title: "Accessible & Stretcher Transport",
     srv_access_desc:
-      "Wheelchair and stretcher accessible vehicles for safe transit. Ford Connect (5+1) and MB 316 (stretcher / 2x wheelchair).",
+      "Wheelchair and stretcher accessible vehicles for safe transit. Ford Connect (5+1): 6 seats or 5 seats + 1 wheelchair.",
     srv_kela_title: "Kela (Medical) Transport",
     srv_kela_desc:
       "Order toll-free at 0800 415 750. Remember to mention your preferred car number (e.g. 8417, 8428, 8430, 8437, 8449). Dispatch: 0ride.",

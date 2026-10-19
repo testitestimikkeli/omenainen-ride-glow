@@ -75,7 +75,7 @@ function HomePage() {
         >
           <img
             src={heroImg}
-            alt="Musta Volvo S90 taksi Kymenlaaksossa yöllä"
+            alt="Taksi Kymenlaaksossa yöllä"
             width={1920}
             height={1280}
             className="h-full w-full object-cover opacity-85"
