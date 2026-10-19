@@ -47,7 +47,7 @@ function Navbar() {
             alt="Omenaisen Taksit"
             width={1280}
             height={412}
-            className="h-10 w-auto"
+            className="h-11 w-auto"
           />
         </Link>
 
@@ -152,7 +152,7 @@ function Footer() {
               alt="Omenaisen Taksit"
               width={1280}
               height={412}
-              className="h-12 w-auto"
+              className="h-14 w-auto"
             />
           </div>
           <p className="mt-3 max-w-sm text-sm text-muted-foreground">{t("footer_tag")}</p>
