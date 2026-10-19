@@ -75,10 +75,16 @@ function HomePage() {
         >
           <img
             src={heroAsset.url}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-2xl md:hidden"
+          />
+          <img
+            src={heroAsset.url}
             alt="Valkoinen Skoda Octavia -taksi iltahämärässä"
             width={1448}
             height={1086}
-            className="h-full w-full object-cover opacity-90"
+            className="absolute inset-x-0 top-1/2 h-[60svh] w-full -translate-y-1/2 object-cover opacity-90 [mask-image:linear-gradient(to_bottom,transparent,black_22%,black_78%,transparent)] md:inset-0 md:h-full md:translate-y-0 md:[mask-image:none]"
           />
           <div className="absolute inset-0 bg-background/10" />
           <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/60 to-background" />
