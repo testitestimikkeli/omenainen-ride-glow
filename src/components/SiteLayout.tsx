@@ -1,8 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
-import { Apple, Menu, Phone, X, MapPin, Mail } from "lucide-react";
+import { Menu, Phone, X, MapPin, Mail } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useI18n, type Lang } from "@/lib/i18n";
+import logo from "@/assets/logo-dark.png";
 
 const PHONE_STD = "0403501515";
 const PHONE_KELA = "0800415750";
@@ -41,12 +42,13 @@ function Navbar() {
     <header className="fixed inset-x-0 top-0 z-40 px-4 pt-4">
       <div className="glass mx-auto flex max-w-6xl items-center justify-between rounded-full px-4 py-2.5 sm:px-6">
         <Link to="/" className="group flex items-center gap-2">
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-primary/15 text-primary transition-transform group-hover:rotate-12">
-            <Apple className="h-4 w-4" strokeWidth={2.5} />
-          </span>
-          <span className="text-base font-bold tracking-tight">
-            <span className="text-primary">Omenaisen</span> Taksit
-          </span>
+          <img
+            src={logo}
+            alt="Omenaisen Taksit"
+            width={1280}
+            height={412}
+            className="h-11 w-auto"
+          />
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex">
@@ -145,12 +147,13 @@ function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-4">
         <div className="md:col-span-2">
           <div className="flex items-center gap-2">
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-primary/15 text-primary">
-              <Apple className="h-4 w-4" strokeWidth={2.5} />
-            </span>
-            <span className="text-lg font-bold">
-              <span className="text-primary">Omenaisen</span> Taksit
-            </span>
+            <img
+              src={logo}
+              alt="Omenaisen Taksit"
+              width={1280}
+              height={412}
+              className="h-14 w-auto"
+            />
           </div>
           <p className="mt-3 max-w-sm text-sm text-muted-foreground">{t("footer_tag")}</p>
           <div className="mt-4 flex flex-wrap gap-3 text-sm">
