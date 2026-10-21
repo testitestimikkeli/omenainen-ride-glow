@@ -10,7 +10,7 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Soita 040 350 15 15 tai Kela-taksi 0800 415 750. Toimipisteet Kotkassa ja Kouvolassa.",
+          "Soita 040 350 15 15 tai Kela-taksi 0800 415 750. Toimisto Kouvolassa, varikko Kotkassa.",
       },
     ],
   }),
@@ -92,15 +92,15 @@ function ContactPage() {
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 <div>
                   <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-                    {t("contact_kotka")}
+                    {t("contact_kouvola")} · {t("contact_office")}
                   </div>
-                  <div className="mt-1 font-semibold">Takojantie 23</div>
+                  <div className="mt-1 font-semibold">Puhjontie 17 A 17</div>
                 </div>
                 <div>
                   <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-                    {t("contact_kouvola")}
+                    {t("contact_kotka")} · {t("contact_depot")}
                   </div>
-                  <div className="mt-1 font-semibold">Puhjontie 17 A 17</div>
+                  <div className="mt-1 font-semibold">Takojantie 23</div>
                 </div>
               </div>
             </div>
