@@ -4,9 +4,11 @@ import { Menu, Phone, X, MapPin, Mail, ChevronDown } from "lucide-react";
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import { useI18n, type Lang } from "@/lib/i18n";
 import logo from "@/assets/logo-dark.png";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 const PHONE_STD = "0403501515";
 const PHONE_KELA = "0800415750";
+export const WA_URL = "https://wa.me/358403501515";
 
 function LangToggle() {
   const { lang, setLang } = useI18n();
