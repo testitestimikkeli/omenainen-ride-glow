@@ -8,6 +8,7 @@
 - [x] Use the uploaded image as the navbar logo, logo only with the background removed
 - [x] Verify build + preview after the logo swap
 - [x] Zoom the front-page hero out on mobile so more of the car shows (blurred backdrop fills the rest, desktop unchanged)
+- [x] Prioritize the Kouvola office address (Puhjontie 17 A 17): first in the footer, left side on /contact; Kotka Takojantie 23 marked as the depot
 
 Awaiting user:
 - Whether to remove the "Gammelstads Taxi" sticker and phone number from the hero / white Octavia photo (now prominent on the front page)
