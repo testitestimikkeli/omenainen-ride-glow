@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Phone, Mail, MapPin, FileText } from "lucide-react";
-import { SiteLayout, Section, FadeIn } from "@/components/SiteLayout";
+import { SiteLayout, Section, FadeIn, WA_URL } from "@/components/SiteLayout";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/contact")({
