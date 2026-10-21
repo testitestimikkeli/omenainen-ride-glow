@@ -157,6 +157,7 @@ export function KelaMenu({
 }) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
+  const [dir, setDir] = useState<"up" | "down">(panelPlacement);
   const wrap = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -181,7 +182,15 @@ export function KelaMenu({
         type="button"
         aria-haspopup="true"
         aria-expanded={open}
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          const r = wrap.current?.getBoundingClientRect();
+          if (r) {
+            const below = window.innerHeight - r.bottom;
+            const above = r.top;
+            setDir(below < 200 && above > below ? "up" : "down");
+          }
+          setOpen((v) => !v);
+        }}
         className={triggerClassName}
       >
         {children}
@@ -194,13 +203,13 @@ export function KelaMenu({
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: panelPlacement === "up" ? 8 : -8, scale: 0.97 }}
+            initial={{ opacity: 0, y: dir === "up" ? 8 : -8, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: panelPlacement === "up" ? 8 : -8, scale: 0.97 }}
+            exit={{ opacity: 0, y: dir === "up" ? 8 : -8, scale: 0.97 }}
             transition={{ duration: 0.18, ease: [0.21, 0.47, 0.32, 0.98] }}
             className={`absolute z-50 w-72 max-w-[calc(100vw-2rem)] ${
               align === "right" ? "right-0" : "left-0"
-            } ${panelPlacement === "up" ? "bottom-full mb-2" : "top-full mt-2"}`}
+            } ${dir === "up" ? "bottom-full mb-2" : "top-full mt-2"}`}
           >
             <div className="rounded-2xl border border-white/10 bg-background/95 p-2 shadow-2xl backdrop-blur-xl">
               <div className="px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
