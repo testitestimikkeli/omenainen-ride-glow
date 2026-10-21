@@ -92,7 +92,7 @@ function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/55 via-45% to-transparent to-85% max-md:from-background/85 max-md:via-background/45" />
         </motion.div>
 
-        <div className="relative mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-center px-4 pt-32">
+        <div className="relative mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-center px-4 pt-32 pb-24 md:pb-0">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
