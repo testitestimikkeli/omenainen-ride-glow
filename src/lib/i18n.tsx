@@ -14,7 +14,7 @@ export const translations = {
     cta_kela: "Kela-taksi",
     cta_standard_full: "Tilaa taksi: 040 350 15 15",
     cta_kela_full: "Kela-taksi: 0800 415 750",
-    trust_strong: "Suomen Vahvimmat Hopea 2025",
+    trust_strong: "Suomen Vahvimmat \nAA-luokitus \n2025, 2026",
     trust_partner: "Luotettava Kumppani 2.0",
     trust_letsgo: "Let's Go Taksi -perhettä",
     trust_24h: "Palvelua 24/7",
