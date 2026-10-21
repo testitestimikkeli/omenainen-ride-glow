@@ -34,20 +34,28 @@ function ContactPage() {
 
         <div className="mt-14 grid gap-5 md:grid-cols-2">
           <FadeIn>
-            <a
-              href="tel:0403501515"
-              className="glass group block rounded-3xl p-7 transition-all hover:-translate-y-1 hover:glow-primary"
-            >
+            <div className="glass group flex h-full flex-col rounded-3xl p-7 transition-all hover:-translate-y-1 hover:glow-primary">
               <span className="inline-grid h-12 w-12 place-items-center rounded-xl bg-primary/15 text-primary">
                 <Phone className="h-6 w-6" />
               </span>
               <div className="mt-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
                 Tilaa taksi
               </div>
-              <div className="mt-1 text-3xl font-extrabold tracking-tight text-foreground">
-                040 350 15 15
-              </div>
-            </a>
+              <a href="tel:0403501515" className="mt-1 block">
+                <div className="text-3xl font-extrabold tracking-tight text-foreground transition-colors hover:text-primary">
+                  040 350 15 15
+                </div>
+              </a>
+              <a
+                href={WA_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex items-center gap-2 border-t border-white/5 pt-4 text-sm font-semibold text-primary transition-colors hover:text-primary/80"
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+                {t("cta_whatsapp")}
+              </a>
+            </div>
           </FadeIn>
 
           <FadeIn delay={0.05}>

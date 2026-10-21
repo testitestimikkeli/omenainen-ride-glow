@@ -14,7 +14,8 @@ import {
   Sun,
   Moon,
 } from "lucide-react";
-import { SiteLayout, Section, FadeIn, KelaMenu } from "@/components/SiteLayout";
+import { SiteLayout, Section, FadeIn, KelaMenu, WA_URL } from "@/components/SiteLayout";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { useI18n } from "@/lib/i18n";
 import heroAsset from "@/assets/hero-octavia.jpg.asset.json";
 
@@ -131,6 +132,16 @@ function HomePage() {
                 {t("cta_kela_full")}
               </KelaMenu>
             </div>
+            <a
+              href={WA_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass group mt-3 inline-flex w-fit items-center gap-2.5 rounded-full px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:text-primary"
+            >
+              <WhatsAppIcon className="h-4 w-4 text-primary" />
+              {t("cta_whatsapp")}
+              <span className="font-medium text-muted-foreground">040 350 15 15</span>
+            </a>
           </motion.div>
         </div>
       </section>
