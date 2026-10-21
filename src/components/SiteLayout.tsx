@@ -139,6 +139,15 @@ function StickyCallBar() {
           <span className="hidden sm:inline">{t("cta_kela_full")}</span>
           <span className="sm:hidden">Kela 0800 415 750</span>
         </KelaMenu>
+        <a
+          href={WA_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t("cta_whatsapp")}
+          className="grid w-12 shrink-0 place-items-center rounded-xl border border-primary/30 bg-primary/10 text-primary transition-colors hover:bg-primary/20"
+        >
+          <WhatsAppIcon className="h-5 w-5" />
+        </a>
       </motion.div>
     </div>
   );
@@ -291,6 +300,14 @@ function Footer() {
           <div className="mt-4 flex flex-wrap gap-3 text-sm">
             <a href="tel:0403501515" className="inline-flex items-center gap-2 text-foreground/90 hover:text-primary">
               <Phone className="h-4 w-4 text-primary" /> 040 350 15 15
+            </a>
+            <a
+              href={WA_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-foreground/90 hover:text-primary"
+            >
+              <WhatsAppIcon className="h-4 w-4 text-primary" /> {t("cta_whatsapp")}
             </a>
             <a href="mailto:taksi@omenainen.fi" className="inline-flex items-center gap-2 text-foreground/90 hover:text-primary">
               <Mail className="h-4 w-4 text-primary" /> taksi@omenainen.fi
