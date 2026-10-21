@@ -202,7 +202,7 @@ export function KelaMenu({
               align === "right" ? "right-0" : "left-0"
             } ${panelPlacement === "up" ? "bottom-full mb-2" : "top-full mt-2"}`}
           >
-            <div className="glass rounded-2xl p-2">
+            <div className="rounded-2xl border border-white/10 bg-background/95 p-2 shadow-2xl backdrop-blur-xl">
               <div className="px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
                 {t("kela_panel_title")}
               </div>
