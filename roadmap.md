@@ -10,6 +10,7 @@
 - [x] Zoom the front-page hero out on mobile so more of the car shows (blurred backdrop fills the rest, desktop unchanged)
 - [x] Prioritize the Kouvola office address (Puhjontie 17 A 17): first in the footer, left side on /contact; Kotka Takojantie 23 marked as the depot
 - [x] Show both Kela numbers everywhere: Kymenlaakso 0800 415 750 and Päijät-Häme TULOSSA (menu in the sticky bar and hero, inline pills on the home service card and the contact card)
+- [x] Add a WhatsApp order link for 040 350 15 15 (plain wa.me/358403501515, no prewritten message): hero pill, sticky bar icon, contact card, footer
 
 Awaiting user:
 - Whether to remove the "Gammelstads Taxi" sticker and phone number from the hero / white Octavia photo (now prominent on the front page)

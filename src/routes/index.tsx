@@ -14,7 +14,8 @@ import {
   Sun,
   Moon,
 } from "lucide-react";
-import { SiteLayout, Section, FadeIn, KelaMenu } from "@/components/SiteLayout";
+import { SiteLayout, Section, FadeIn, KelaMenu, WA_URL } from "@/components/SiteLayout";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { useI18n } from "@/lib/i18n";
 import heroAsset from "@/assets/hero-octavia.jpg.asset.json";
 
@@ -91,7 +92,7 @@ function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/55 via-45% to-transparent to-85% max-md:from-background/85 max-md:via-background/45" />
         </motion.div>
 
-        <div className="relative mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-center px-4 pt-32">
+        <div className="relative mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-center px-4 pt-32 pb-24 md:pb-0">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -131,6 +132,16 @@ function HomePage() {
                 {t("cta_kela_full")}
               </KelaMenu>
             </div>
+            <a
+              href={WA_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass group mt-3 inline-flex w-fit items-center gap-2.5 rounded-full px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:text-primary"
+            >
+              <WhatsAppIcon className="h-4 w-4 text-primary" />
+              {t("cta_whatsapp")}
+              <span className="font-semibold text-foreground/75">040 350 15 15</span>
+            </a>
           </motion.div>
         </div>
       </section>
