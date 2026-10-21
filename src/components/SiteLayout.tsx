@@ -166,10 +166,24 @@ function Footer() {
           </div>
         </div>
         <div>
-          <h4 className="text-sm font-semibold text-foreground">{t("contact_kotka")} & {t("contact_kouvola")}</h4>
+          <h4 className="text-sm font-semibold text-foreground">{t("contact_kouvola")} & {t("contact_kotka")}</h4>
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-            <li className="flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4 text-primary" /> Takojantie 23, Kotka</li>
-            <li className="flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4 text-primary" /> Puhjontie 17 A 17, Kouvola</li>
+            <li className="flex items-start gap-2">
+              <MapPin className="mt-0.5 h-4 w-4 text-primary" />
+              <span>
+                <span className="font-semibold text-foreground/90">{t("contact_kouvola")} · {t("contact_office")}</span>
+                <br />
+                Puhjontie 17 A 17
+              </span>
+            </li>
+            <li className="flex items-start gap-2">
+              <MapPin className="mt-0.5 h-4 w-4 text-primary" />
+              <span>
+                <span className="font-semibold text-foreground/90">{t("contact_kotka")} · {t("contact_depot")}</span>
+                <br />
+                Takojantie 23
+              </span>
+            </li>
           </ul>
         </div>
         <div>
