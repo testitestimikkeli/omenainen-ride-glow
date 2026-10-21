@@ -158,6 +158,7 @@ export function KelaMenu({
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const [dir, setDir] = useState<"up" | "down">(panelPlacement);
+  const [sheet, setSheet] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -176,6 +177,32 @@ export function KelaMenu({
     };
   }, [open]);
 
+  const rows = (
+    <>
+      <div className="px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+        {t("kela_panel_title")}
+      </div>
+      <a
+        href={`tel:${PHONE_KELA}`}
+        onClick={() => setOpen(false)}
+        className="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-kela/10"
+      >
+        <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+          {t("kela_region_kymenlaakso")}
+        </span>
+        <span className="text-sm font-extrabold tracking-tight text-kela">0800 415 750</span>
+      </a>
+      <div className="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5">
+        <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+          {t("kela_region_paijathame")}
+        </span>
+        <span className="rounded-full bg-kela/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-kela">
+          {t("kela_tulossa")}
+        </span>
+      </div>
+    </>
+  );
+
   return (
     <div ref={wrap} className={`relative ${className}`}>
       <button
@@ -189,6 +216,7 @@ export function KelaMenu({
             const above = r.top;
             setDir(below < 200 && above > below ? "up" : "down");
           }
+          setSheet(window.matchMedia("(max-width: 767px)").matches);
           setOpen((v) => !v);
         }}
         className={triggerClassName}
@@ -201,7 +229,28 @@ export function KelaMenu({
         />
       </button>
       <AnimatePresence>
-        {open && (
+        {open && sheet && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              onClick={() => setOpen(false)}
+              className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
+            />
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 24 }}
+              transition={{ duration: 0.22, ease: [0.21, 0.47, 0.32, 0.98] }}
+              className="fixed inset-x-3 bottom-[86px] z-50 mx-auto max-w-md rounded-2xl border border-white/10 bg-background p-2 shadow-2xl"
+            >
+              {rows}
+            </motion.div>
+          </>
+        )}
+        {open && !sheet && (
           <motion.div
             initial={{ opacity: 0, y: dir === "up" ? 8 : -8, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -211,28 +260,8 @@ export function KelaMenu({
               align === "right" ? "right-0" : "left-0"
             } ${dir === "up" ? "bottom-full mb-2" : "top-full mt-2"}`}
           >
-            <div className="rounded-2xl border border-white/10 bg-background/95 p-2 shadow-2xl backdrop-blur-xl">
-              <div className="px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
-                {t("kela_panel_title")}
-              </div>
-              <a
-                href={`tel:${PHONE_KELA}`}
-                onClick={() => setOpen(false)}
-                className="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-kela/10"
-              >
-                <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-                  {t("kela_region_kymenlaakso")}
-                </span>
-                <span className="text-sm font-extrabold tracking-tight text-kela">0800 415 750</span>
-              </a>
-              <div className="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5">
-                <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-                  {t("kela_region_paijathame")}
-                </span>
-                <span className="rounded-full bg-kela/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-kela">
-                  {t("kela_tulossa")}
-                </span>
-              </div>
+            <div className="rounded-2xl border border-white/10 bg-background p-2 shadow-2xl">
+              {rows}
             </div>
           </motion.div>
         )}
