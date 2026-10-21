@@ -9,7 +9,7 @@ export const translations = {
     hero_eyebrow: "Kymenlaakso · 24/7",
     hero_title: "Luotettavaa taksipalvelua Kymenlaaksossa",
     hero_subtitle:
-      "Laadukas kalusto ja ammattitaitoiset kuljettajat Kotkan ja Kouvolan alueella ympäri vuorokauden. Olemme osa Let's Go -perhettä.",
+      "Laadukas kalusto ja ammattitaitoiset kuljettajat Kouvolan, sekä Iitti/Kausalan alueella ympäri vuorokauden. Kattava kumppaniverkosto koko maassa, luotettavaa suomalaista asiakaspalvelua.",
     cta_standard: "Tilaa taksi",
     cta_kela: "Kela-taksi",
     cta_standard_full: "Tilaa taksi: 040 350 15 15",
