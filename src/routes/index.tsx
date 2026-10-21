@@ -140,7 +140,7 @@ function HomePage() {
             >
               <WhatsAppIcon className="h-4 w-4 text-primary" />
               {t("cta_whatsapp")}
-              <span className="font-medium text-muted-foreground">040 350 15 15</span>
+              <span className="font-semibold text-foreground/75">040 350 15 15</span>
             </a>
           </motion.div>
         </div>
