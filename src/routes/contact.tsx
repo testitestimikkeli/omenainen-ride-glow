@@ -69,7 +69,7 @@ function ContactPage() {
 
           <FadeIn delay={0.1}>
             <a
-              href="mailto:kyyti@taksi.omenainen.fi"
+              href="mailto:taksi@omenainen.fi"
               className="glass group flex items-center gap-4 rounded-3xl p-7 transition-all hover:-translate-y-1"
             >
               <span className="grid h-12 w-12 place-items-center rounded-xl bg-primary/15 text-primary">
@@ -79,7 +79,7 @@ function ContactPage() {
                 <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
                   {t("contact_email")}
                 </div>
-                <div className="mt-1 text-lg font-bold">kyyti@taksi.omenainen.fi</div>
+                <div className="mt-1 text-lg font-bold">taksi@omenainen.fi</div>
               </div>
             </a>
           </FadeIn>
