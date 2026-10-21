@@ -14,7 +14,7 @@ import {
   Sun,
   Moon,
 } from "lucide-react";
-import { SiteLayout, Section, FadeIn } from "@/components/SiteLayout";
+import { SiteLayout, Section, FadeIn, KelaMenu } from "@/components/SiteLayout";
 import { useI18n } from "@/lib/i18n";
 import heroAsset from "@/assets/hero-octavia.jpg.asset.json";
 
@@ -122,13 +122,14 @@ function HomePage() {
                 {t("cta_standard_full")}
                 <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </a>
-              <a
-                href="tel:0800415750"
-                className="glow-kela group inline-flex items-center justify-center gap-3 rounded-2xl bg-kela px-6 py-4 text-base font-bold text-kela-foreground transition-transform hover:scale-[1.03]"
+              <KelaMenu
+                panelPlacement="down"
+                align="right"
+                triggerClassName="glow-kela inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-kela px-6 py-4 text-base font-bold text-kela-foreground transition-transform hover:scale-[1.03] sm:w-auto"
               >
                 <Phone className="h-5 w-5" />
                 {t("cta_kela_full")}
-              </a>
+              </KelaMenu>
             </div>
           </motion.div>
         </div>
@@ -196,12 +197,17 @@ function HomePage() {
                   <h3 className="text-xl font-bold">{s.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
                   {isKela && (
-                    <a
-                      href="tel:0800415750"
-                      className="mt-5 inline-flex items-center gap-2 rounded-full bg-kela/15 px-3 py-1.5 text-xs font-bold text-kela hover:bg-kela/25"
-                    >
-                      <Phone className="h-3 w-3" /> 0800 415 750
-                    </a>
+                    <div className="mt-5 flex flex-wrap items-center gap-2">
+                      <a
+                        href="tel:0800415750"
+                        className="inline-flex items-center gap-2 rounded-full bg-kela/15 px-3 py-1.5 text-xs font-bold text-kela transition-colors hover:bg-kela/25"
+                      >
+                        <Phone className="h-3 w-3" /> {t("kela_region_kymenlaakso")} · 0800 415 750
+                      </a>
+                      <span className="inline-flex items-center gap-2 rounded-full border border-dashed border-kela/30 px-3 py-1.5 text-xs font-bold text-kela/70">
+                        {t("kela_region_paijathame")} · {t("kela_tulossa")}
+                      </span>
+                    </div>
                   )}
                   <div className="pointer-events-none absolute -bottom-12 -right-12 h-40 w-40 rounded-full bg-primary/5 blur-3xl transition-opacity group-hover:opacity-100" />
                 </div>
