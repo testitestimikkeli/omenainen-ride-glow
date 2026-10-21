@@ -160,8 +160,8 @@ function Footer() {
             <a href="tel:0403501515" className="inline-flex items-center gap-2 text-foreground/90 hover:text-primary">
               <Phone className="h-4 w-4 text-primary" /> 040 350 15 15
             </a>
-            <a href="mailto:kyyti@taksi.omenainen.fi" className="inline-flex items-center gap-2 text-foreground/90 hover:text-primary">
-              <Mail className="h-4 w-4 text-primary" /> kyyti@taksi.omenainen.fi
+            <a href="mailto:taksi@omenainen.fi" className="inline-flex items-center gap-2 text-foreground/90 hover:text-primary">
+              <Mail className="h-4 w-4 text-primary" /> taksi@omenainen.fi
             </a>
           </div>
         </div>
