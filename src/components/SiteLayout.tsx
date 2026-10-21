@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, Phone, X, MapPin, Mail } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { Menu, Phone, X, MapPin, Mail, ChevronDown } from "lucide-react";
+import { useState, useEffect, useRef, type ReactNode } from "react";
 import { useI18n, type Lang } from "@/lib/i18n";
 import logo from "@/assets/logo-dark.png";
 
@@ -125,17 +125,147 @@ function StickyCallBar() {
           <span className="hidden sm:inline">{t("cta_standard_full")}</span>
           <span className="sm:hidden">040 350 15 15</span>
         </a>
-        <a
-          href={`tel:${PHONE_KELA}`}
-          className="group glow-kela flex flex-1 items-center justify-center gap-2 rounded-xl bg-kela px-3 py-3.5 text-sm font-bold text-kela-foreground transition-transform hover:scale-[1.02] sm:text-base"
+        <KelaMenu
+          className="flex-1"
+          panelPlacement="up"
+          align="right"
+          triggerClassName="glow-kela flex w-full items-center justify-center gap-2 rounded-xl bg-kela px-2 py-3.5 text-xs font-bold text-kela-foreground transition-transform hover:scale-[1.02] sm:px-3 sm:text-sm sm:text-base"
         >
-          <span className="grid h-7 w-7 place-items-center rounded-full bg-kela-foreground/10">
+          <span className="grid h-7 w-7 place-items-center rounded-full bg-kela-foreground/10 max-sm:hidden">
             <Phone className="h-3.5 w-3.5" />
           </span>
           <span className="hidden sm:inline">{t("cta_kela_full")}</span>
-          <span className="sm:hidden">Kela · 0800 415 750</span>
-        </a>
+          <span className="sm:hidden">Kela 0800 415 750</span>
+        </KelaMenu>
       </motion.div>
+    </div>
+  );
+}
+
+export function KelaMenu({
+  children,
+  className = "",
+  triggerClassName = "",
+  panelPlacement = "down",
+  align = "left",
+}: {
+  children: ReactNode;
+  className?: string;
+  triggerClassName?: string;
+  panelPlacement?: "up" | "down";
+  align?: "left" | "right";
+}) {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  const [dir, setDir] = useState<"up" | "down">(panelPlacement);
+  const [sheet, setSheet] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (wrap.current && !wrap.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const rows = (
+    <>
+      <div className="px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+        {t("kela_panel_title")}
+      </div>
+      <a
+        href={`tel:${PHONE_KELA}`}
+        onClick={() => setOpen(false)}
+        className="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-kela/10"
+      >
+        <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+          {t("kela_region_kymenlaakso")}
+        </span>
+        <span className="text-sm font-extrabold tracking-tight text-kela">0800 415 750</span>
+      </a>
+      <div className="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5">
+        <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+          {t("kela_region_paijathame")}
+        </span>
+        <span className="rounded-full bg-kela/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-kela">
+          {t("kela_tulossa")}
+        </span>
+      </div>
+    </>
+  );
+
+  return (
+    <div ref={wrap} className={`relative ${className}`}>
+      <button
+        type="button"
+        aria-haspopup="true"
+        aria-expanded={open}
+        onClick={() => {
+          const r = wrap.current?.getBoundingClientRect();
+          if (r) {
+            const below = window.innerHeight - r.bottom;
+            const above = r.top;
+            setDir(below < 200 && above > below ? "up" : "down");
+          }
+          setSheet(window.matchMedia("(max-width: 767px)").matches);
+          setOpen((v) => !v);
+        }}
+        className={triggerClassName}
+      >
+        {children}
+        <ChevronDown
+          className={`h-4 w-4 shrink-0 opacity-80 transition-transform duration-200 ${
+            open ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+      <AnimatePresence>
+        {open && sheet && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              onClick={() => setOpen(false)}
+              className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
+            />
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 24 }}
+              transition={{ duration: 0.22, ease: [0.21, 0.47, 0.32, 0.98] }}
+              className="fixed inset-x-3 bottom-[86px] z-50 mx-auto max-w-md rounded-2xl border border-white/10 bg-background p-2 shadow-2xl"
+            >
+              {rows}
+            </motion.div>
+          </>
+        )}
+        {open && !sheet && (
+          <motion.div
+            initial={{ opacity: 0, y: dir === "up" ? 8 : -8, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: dir === "up" ? 8 : -8, scale: 0.97 }}
+            transition={{ duration: 0.18, ease: [0.21, 0.47, 0.32, 0.98] }}
+            className={`absolute z-50 w-72 max-w-[calc(100vw-2rem)] ${
+              align === "right" ? "right-0" : "left-0"
+            } ${dir === "up" ? "bottom-full mb-2" : "top-full mt-2"}`}
+          >
+            <div className="rounded-2xl border border-white/10 bg-background p-2 shadow-2xl">
+              {rows}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

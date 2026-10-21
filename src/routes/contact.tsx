@@ -51,20 +51,30 @@ function ContactPage() {
           </FadeIn>
 
           <FadeIn delay={0.05}>
-            <a
-              href="tel:0800415750"
-              className="glass group block rounded-3xl p-7 transition-all hover:-translate-y-1 hover:glow-kela"
-            >
+            <div className="glass group flex h-full flex-col rounded-3xl p-7 transition-all hover:-translate-y-1 hover:glow-kela">
               <span className="inline-grid h-12 w-12 place-items-center rounded-xl bg-kela/15 text-kela">
                 <Phone className="h-6 w-6" />
               </span>
               <div className="mt-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
                 Kela-taksi (maksuton)
               </div>
-              <div className="mt-1 text-3xl font-extrabold tracking-tight text-foreground">
-                0800 415 750
+              <a href="tel:0800415750" className="mt-1 block">
+                <div className="text-3xl font-extrabold tracking-tight text-foreground transition-colors hover:text-kela">
+                  0800 415 750
+                </div>
+                <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-kela/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-kela">
+                  <MapPin className="h-3 w-3" /> {t("kela_region_kymenlaakso")}
+                </div>
+              </a>
+              <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/5 pt-4">
+                <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                  {t("kela_region_paijathame")}
+                </span>
+                <span className="rounded-full bg-kela/15 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-kela">
+                  {t("kela_tulossa")}
+                </span>
               </div>
-            </a>
+            </div>
           </FadeIn>
 
           <FadeIn delay={0.1}>
