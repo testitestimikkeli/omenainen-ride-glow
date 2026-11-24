@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Users, Accessibility, Briefcase, Zap, Check } from "lucide-react";
+import { Users, Accessibility, Briefcase, Zap } from "lucide-react";
 import { SiteLayout, Section, FadeIn } from "@/components/SiteLayout";
 import { useI18n } from "@/lib/i18n";
 import octaviaAsset from "@/assets/fleet-octavia.jpg.asset.json";
@@ -39,7 +39,6 @@ function FleetPage() {
     icon: typeof Users;
     pos: string;
     desc: string;
-    features?: string[];
   }[] = [
     {
       img: octavia,
@@ -90,11 +89,8 @@ function FleetPage() {
       icon: Accessibility,
       pos: "50% 50%",
       desc: en
-        ? "An accessible passenger van for groups, wheelchair users and stretcher transport."
-        : "Esteetön tila-auto ryhmille, pyörätuolin käyttäjille ja paarikuljetuksiin.",
-      features: en
-        ? ["Up to 8 passengers", "2 wheelchair spaces", "Stretcher transport: 4 passengers + 1 stretcher", "Wheelchair lift, max 350 kg"]
-        : ["Enintään 8 matkustajaa", "2 pyörätuolipaikkaa", "Paarikuljetus: 4 matkustajaa + paaripaikka", "Pyörätuolihissi, max 350 kg"],
+        ? "An accessible passenger van for groups, wheelchair users and stretcher transport. Up to 8 passengers, 2 wheelchair spaces, or stretcher transport with 4 passengers and 1 stretcher space. Wheelchair lift, max 350 kg."
+        : "Esteetön tila-auto ryhmille, pyörätuolin käyttäjille ja paarikuljetuksiin. Enintään 8 matkustajaa, 2 pyörätuolipaikkaa tai paarikuljetus 4 matkustajaa ja 1 paaripaikka. Pyörätuolihissi, max 350 kg.",
     },
   ];
 
@@ -148,15 +144,6 @@ function FleetPage() {
                     )}
                   </div>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{c.desc}</p>
-                  {c.features && (
-                    <ul className="mt-4 space-y-1.5">
-                      {c.features.map((f) => (
-                        <li key={f} className="flex items-start gap-2 text-sm text-foreground/90">
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> {f}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
                 </div>
               </article>
             </FadeIn>
