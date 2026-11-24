@@ -109,6 +109,7 @@ function ContactContent() {
             </div>
           </FadeIn>
 
+          <div className="flex flex-col gap-5">
           <FadeIn delay={0.1}>
             <a
               href="mailto:taksi@omenainen.fi"
@@ -126,6 +127,28 @@ function ContactContent() {
             </a>
           </FadeIn>
 
+          <FadeIn delay={0.15}>
+            <div className="glass rounded-3xl p-7">
+              <span className="inline-grid h-12 w-12 place-items-center rounded-xl bg-primary/15 text-primary">
+                <MapPin className="h-6 w-6" />
+              </span>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <div>
+                  <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                    {t("contact_kouvola")} · {t("contact_office")}
+                  </div>
+                  <div className="mt-1 font-semibold">Puhjontie 17 A 17</div>
+                </div>
+                <div>
+                  <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                    {t("contact_kotka")} · {t("contact_depot")}
+                  </div>
+                  <div className="mt-1 font-semibold">Takojantie 23</div>
+                </div>
+              </div>
+            </div>
+          </FadeIn>
+          </div>
           <FadeIn delay={0.12}>
             <div className="glass flex h-full flex-col rounded-3xl p-7">
               <div className="flex items-center gap-4">
@@ -156,27 +179,6 @@ function ContactContent() {
             </div>
           </FadeIn>
 
-          <FadeIn delay={0.15}>
-            <div className="glass rounded-3xl p-7">
-              <span className="inline-grid h-12 w-12 place-items-center rounded-xl bg-primary/15 text-primary">
-                <MapPin className="h-6 w-6" />
-              </span>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                <div>
-                  <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-                    {t("contact_kouvola")} · {t("contact_office")}
-                  </div>
-                  <div className="mt-1 font-semibold">Puhjontie 17 A 17</div>
-                </div>
-                <div>
-                  <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-                    {t("contact_kotka")} · {t("contact_depot")}
-                  </div>
-                  <div className="mt-1 font-semibold">Takojantie 23</div>
-                </div>
-              </div>
-            </div>
-          </FadeIn>
         </div>
 
         <FadeIn delay={0.2}>
