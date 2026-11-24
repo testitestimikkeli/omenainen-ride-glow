@@ -64,7 +64,7 @@ function FleetPage() {
       alt: en ? "Toyota bZ4X Touring fully electric taxi" : "Toyota bZ4X Touring -täyssähkötaksi",
       name: "Toyota bZ4X Touring",
       tag: en ? "Fully electric" : "Täyssähkö",
-      seats: en ? "4 passengers" : "4 matkustajaa",
+      seats: en ? "4 passengers" : "1+4",
       icon: Zap,
       pos: "50% 50%",
       desc: en
