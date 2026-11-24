@@ -75,7 +75,7 @@ function FleetPage() {
       img: ford,
       name: "Ford Connect",
       tag: "Esteetön · Pieni",
-      seats: "5+1 / 6 hlö",
+      seats: "5+1 \u00a0\n",
       icon: Accessibility,
       pos: "50% 50%",
       desc: "Pienempi esteetön taksi: 6 paikkaa tai 5 paikkaa + 1 pyörätuoli.",
