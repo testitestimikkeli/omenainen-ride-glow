@@ -86,6 +86,7 @@ function FleetPage() {
       alt: en ? "Accessible Ford Transit Custom van with wheelchair lift" : "Esteetön Ford Transit Custom -tila-auto pyörätuolihissillä",
       name: "Ford Transit Custom",
       tag: en ? "Accessible" : "Esteetön",
+      seats: "1+8",
       icon: Accessibility,
       pos: "50% 50%",
       desc: en
