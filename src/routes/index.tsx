@@ -139,10 +139,10 @@ function HomePage() {
               {t("hero_subtitle")}
             </p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className="mt-8 grid max-w-4xl gap-3 sm:grid-cols-2">
               <a
                 href="tel:0403501515"
-                className="glow-primary group order-1 inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-primary px-6 py-4 text-base font-bold text-primary-foreground transition-transform hover:scale-[1.03] sm:w-auto"
+                className="glow-primary group order-1 inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-primary px-6 py-4 text-base font-bold text-primary-foreground transition-transform hover:scale-[1.03]"
               >
                 <Phone className="h-5 w-5" />
                 {t("cta_standard_full")}
@@ -152,17 +152,20 @@ function HomePage() {
                 <KelaButton
                   key={a.id}
                   areaId={a.id}
-                  className={`glow-kela inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-kela px-6 py-4 text-base font-bold text-kela-foreground transition-transform hover:scale-[1.03] sm:w-auto ${i === 0 ? "order-3" : "order-4"} sm:order-2`}
+                  className={`glow-kela inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-kela px-6 py-4 text-base font-bold text-kela-foreground transition-transform hover:scale-[1.03] ${i === 0 ? "order-3 sm:order-2" : "order-4"}`}
                 >
                   <Phone className="h-5 w-5" />
-                  {t("kela_btn_prefix")} {a.name[lang]}: {a.number}
+                  <span>
+                    {t("kela_btn_prefix")} {a.name[lang]}:{" "}
+                    <span className="whitespace-nowrap">{a.number}</span>
+                  </span>
                 </KelaButton>
               ))}
               <a
                 href={WA_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="glass group order-2 inline-flex w-full items-center justify-center gap-2.5 rounded-2xl px-4 py-3.5 text-sm font-semibold text-foreground transition-colors hover:text-primary sm:order-5 sm:w-fit sm:basis-auto sm:rounded-full sm:py-2.5"
+                className="glass group order-2 inline-flex w-full items-center justify-center gap-2.5 rounded-2xl px-4 py-4 text-base font-semibold text-foreground transition-colors hover:text-primary sm:order-3"
               >
                 <WhatsAppIcon className="h-4 w-4 text-primary" />
                 {t("cta_whatsapp")}
