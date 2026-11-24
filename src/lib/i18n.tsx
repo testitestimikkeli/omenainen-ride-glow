@@ -73,7 +73,7 @@ export const translations = {
     kela_info_title: "Kela-taksin tilaaminen",
     kela_info_intro: "Tilaa Kela-taksi sen maakunnan numerosta, josta matkasi alkaa. Numerot ovat maksuttomia.",
     kela_call: "Soita",
-    kela_toive_title: "Muista kertoa tilatessa toivetaksitunnus",
+    kela_toive_title: "Muista kertoa tilatessa toivetaksitunnus!",
     kela_btn_prefix: "Kela-taksi",
     kela_contact_link: "Tilausohjeet ja toivetaksitunnukset",
     close: "Sulje",
