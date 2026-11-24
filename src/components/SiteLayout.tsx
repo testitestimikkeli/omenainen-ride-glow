@@ -173,7 +173,7 @@ export const TURVA_STRONG_URL = "https://www.turvaposti.fi/vahvatunnistaminen/ta
 function Footer() {
   const { t } = useI18n();
   return (
-    <footer className="relative mt-24 border-t border-white/5 px-4 pb-32 pt-16">
+    <footer className="relative mt-16 border-t border-white/5 px-4 pb-32 pt-12">
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-4">
         <div className="md:col-span-2">
           <div className="flex items-center gap-2">

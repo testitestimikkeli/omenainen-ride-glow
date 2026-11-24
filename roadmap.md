@@ -15,6 +15,7 @@
 - [x] Add Toyota bZ4X Touring (1+4, fully electric, photo ITL-298) and Ford Transit Custom (1+8, 2 wheelchair spaces or 4 passengers + 1 stretcher, lift max 350 kg, photo FRM-524) to /fleet
 - [x] Kela call buttons (hero + sticky bar) say only "Tilaa Kela-taksi" / "Order a Kela taxi" and open the same two-number menu
 - [x] Ford Transit Custom card: bullet list removed, specs folded into one prose paragraph like every other card
+- [x] Remove the empty band above the footer on /pricing (and the same on /fleet, /contact, /): section bottom padding dropped and footer top spacing tightened
 - [ ] Swap the ITL-298 / FRM-524 placeholder pictures for the real photos as soon as they are uploaded
 
 Awaiting user:
