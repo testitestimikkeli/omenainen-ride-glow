@@ -76,7 +76,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Premium-tason taksipalvelu Kotkassa ja Kouvolassa. Tilaa 040 350 15 15 tai Kela-taksi 0800 415 750. Esteettömät kuljetukset, paaritaksi ja farmarit.",
+          "Premium-tason taksipalvelu Kotkassa ja Kouvolassa. Tilaa 040 350 15 15 tai Kela-taksi 0800 414 720. Esteettömät kuljetukset, paaritaksi ja farmarit.",
       },
       { name: "author", content: "Omenaisen Taksit" },
       { property: "og:title", content: "Omenaisen Taksit — Luotettava taksipalvelu Kymenlaaksossa 24/7" },

@@ -11,7 +11,7 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Soita 040 350 15 15 tai Kela-taksi 0800 415 750. Toimisto Kouvolassa, varikko Kotkassa.",
+          "Soita 040 350 15 15 tai Kela-taksi 0800 414 720. Toimisto Kouvolassa, varikko Kotkassa.",
       },
     ],
   }),
@@ -67,22 +67,25 @@ function ContactPage() {
               <div className="mt-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
                 Kela-taksi (maksuton)
               </div>
-              <a href="tel:0800415750" className="mt-1 block">
+              <a href="tel:0800414720" className="mt-1 block">
                 <div className="text-3xl font-extrabold tracking-tight text-foreground transition-colors hover:text-kela">
-                  0800 415 750
+                  {t("kela_num_kymenlaakso")}
                 </div>
                 <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-kela/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-kela">
                   <MapPin className="h-3 w-3" /> {t("kela_region_kymenlaakso")}
                 </div>
               </a>
-              <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/5 pt-4">
+              <a
+                href="tel:0800414740"
+                className="mt-5 flex items-center justify-between gap-3 border-t border-white/5 pt-4"
+              >
                 <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
                   {t("kela_region_paijathame")}
                 </span>
-                <span className="rounded-full bg-kela/15 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-kela">
-                  {t("kela_tulossa")}
+                <span className="text-lg font-extrabold tracking-tight text-kela transition-colors hover:text-kela/80">
+                  {t("kela_num_paijathame")}
                 </span>
-              </div>
+              </a>
             </div>
           </FadeIn>
 

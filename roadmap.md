@@ -11,6 +11,9 @@
 - [x] Prioritize the Kouvola office address (Puhjontie 17 A 17): first in the footer, left side on /contact; Kotka Takojantie 23 marked as the depot
 - [x] Show both Kela numbers everywhere: Kymenlaakso 0800 415 750 and Päijät-Häme TULOSSA (menu in the sticky bar and hero, inline pills on the home service card and the contact card)
 - [x] Add a WhatsApp order link for 040 350 15 15 (plain wa.me/358403501515, no prewritten message): hero pill, sticky bar icon, contact card, footer
+- [x] Kela numbers updated: Kymenlaakso 0800 414 720 and Päijät-Häme 0800 414 740, both callable and both shown; old 0800 415 750 removed everywhere
+- [x] Add Toyota bZ4X Touring (1+4, fully electric, photo ITL-298) and Ford Transit Custom (1+8, 2 wheelchair spaces or 4 passengers + 1 stretcher, lift max 350 kg, photo FRM-524) to /fleet
+- [ ] Swap the ITL-298 / FRM-524 placeholder pictures for the real photos as soon as they are uploaded
 
 Awaiting user:
 - Whether to remove the "Gammelstads Taxi" sticker and phone number from the hero / white Octavia photo (now prominent on the front page)

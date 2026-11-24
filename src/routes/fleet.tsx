@@ -1,13 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Users, Accessibility, Briefcase } from "lucide-react";
+import { Users, Accessibility, Briefcase, Zap } from "lucide-react";
 import { SiteLayout, Section, FadeIn } from "@/components/SiteLayout";
 import { useI18n } from "@/lib/i18n";
 import octaviaAsset from "@/assets/fleet-octavia.jpg.asset.json";
 import octaviaBlue from "@/assets/fleet-octavia-blue-wide.jpg";
 import fordAsset from "@/assets/fleet-ford-connect.jpg.asset.json";
+import bz4xAsset from "@/assets/fleet-itl-298.jpg.asset.json";
+import transitAsset from "@/assets/fleet-frm-524.jpg.asset.json";
 
 const octavia = octaviaAsset.url;
 const ford = fordAsset.url;
+const bz4x = bz4xAsset.url;
+const transit = transitAsset.url;
 
 export const Route = createFileRoute("/fleet")({
   head: () => ({
@@ -16,7 +20,7 @@ export const Route = createFileRoute("/fleet")({
       {
         name: "description",
         content:
-          "Tutustu kalustomme: Skoda Octavia -farmarit valkoisena ja tummansinisenä sekä esteetön Ford Connect — 6 paikkaa tai 5 paikkaa + pyörätuoli.",
+          "Tutustu kalustomme: Skoda Octavia -farmarit valkoisena ja tummansinisenä, täyssähkö Toyota bZ4X Touring sekä esteettömät Ford Connect ja Ford Transit Custom — 1+8 matkustajaa, 2 pyörätuolipaikkaa tai paaripaikka.",
       },
     ],
   }),
@@ -46,6 +50,15 @@ function FleetPage() {
       desc: "Sama tilava Octavia-farmari tummansinisenä. Runsas tavaratila ja mukava matka – arkikuljetuksiin ja matkatavaroille.",
     },
     {
+      img: bz4x,
+      name: "Toyota bZ4X Touring",
+      tag: "Täyssähkö · Farmari",
+      seats: "1+4",
+      icon: Zap,
+      pos: "50% 50%",
+      desc: "Täyssähkö Toyota bZ4X Touring: hiljainen ja päästötön kyyti arkeen ja juhlaan. Tilava farmari 1+4 matkustajalle.",
+    },
+    {
       img: ford,
       name: "Ford Connect",
       tag: "Esteetön · Pieni",
@@ -53,6 +66,15 @@ function FleetPage() {
       icon: Accessibility,
       pos: "50% 50%",
       desc: "Pienempi esteetön taksi: 6 paikkaa tai 5 paikkaa + 1 pyörätuoli.",
+    },
+    {
+      img: transit,
+      name: "Ford Transit Custom",
+      tag: "Esteetön · Iso",
+      seats: "1+8",
+      icon: Accessibility,
+      pos: "50% 50%",
+      desc: "Iso esteetön taksi: 1+8 matkustajaa, 2 pyörätuolipaikkaa tai 4 matkustajaa + 1 paaripaikka. Hissi max 350 kg.",
     },
   ];
 

@@ -7,7 +7,8 @@ import logo from "@/assets/logo-dark.png";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 const PHONE_STD = "0403501515";
-const PHONE_KELA = "0800415750";
+const PHONE_KELA_KYMA = "0800414720";
+const PHONE_KELA_PHME = "0800414740";
 export const WA_URL = "https://wa.me/358403501515";
 
 function LangToggle() {
@@ -137,7 +138,7 @@ function StickyCallBar() {
             <Phone className="h-3.5 w-3.5" />
           </span>
           <span className="hidden sm:inline">{t("cta_kela_full")}</span>
-          <span className="sm:hidden">Kela 0800 415 750</span>
+          <span className="sm:hidden">Kela 0800 414 720</span>
         </KelaMenu>
         <a
           href={WA_URL}
@@ -193,24 +194,22 @@ export function KelaMenu({
       <div className="px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
         {t("kela_panel_title")}
       </div>
-      <a
-        href={`tel:${PHONE_KELA}`}
-        onClick={() => setOpen(false)}
-        className="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-kela/10"
-      >
-        <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-          {t("kela_region_kymenlaakso")}
-        </span>
-        <span className="text-sm font-extrabold tracking-tight text-kela">0800 415 750</span>
-      </a>
-      <div className="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5">
-        <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-          {t("kela_region_paijathame")}
-        </span>
-        <span className="rounded-full bg-kela/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-kela">
-          {t("kela_tulossa")}
-        </span>
-      </div>
+      {[
+        { region: t("kela_region_kymenlaakso"), num: t("kela_num_kymenlaakso"), tel: PHONE_KELA_KYMA },
+        { region: t("kela_region_paijathame"), num: t("kela_num_paijathame"), tel: PHONE_KELA_PHME },
+      ].map((r) => (
+        <a
+          key={r.tel}
+          href={`tel:${r.tel}`}
+          onClick={() => setOpen(false)}
+          className="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-kela/10"
+        >
+          <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+            {r.region}
+          </span>
+          <span className="text-sm font-extrabold tracking-tight text-kela">{r.num}</span>
+        </a>
+      ))}
     </>
   );
 

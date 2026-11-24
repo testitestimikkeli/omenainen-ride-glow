@@ -210,14 +210,19 @@ function HomePage() {
                   {isKela && (
                     <div className="mt-5 flex flex-wrap items-center gap-2">
                       <a
-                        href="tel:0800415750"
+                        href="tel:0800414720"
                         className="inline-flex items-center gap-2 rounded-full bg-kela/15 px-3 py-1.5 text-xs font-bold text-kela transition-colors hover:bg-kela/25"
                       >
-                        <Phone className="h-3 w-3" /> {t("kela_region_kymenlaakso")} · 0800 415 750
+                        <Phone className="h-3 w-3" /> {t("kela_region_kymenlaakso")} ·{" "}
+                        {t("kela_num_kymenlaakso")}
                       </a>
-                      <span className="inline-flex items-center gap-2 rounded-full border border-dashed border-kela/30 px-3 py-1.5 text-xs font-bold text-kela/70">
-                        {t("kela_region_paijathame")} · {t("kela_tulossa")}
-                      </span>
+                      <a
+                        href="tel:0800414740"
+                        className="inline-flex items-center gap-2 rounded-full bg-kela/15 px-3 py-1.5 text-xs font-bold text-kela transition-colors hover:bg-kela/25"
+                      >
+                        <Phone className="h-3 w-3" /> {t("kela_region_paijathame")} ·{" "}
+                        {t("kela_num_paijathame")}
+                      </a>
                     </div>
                   )}
                   <div className="pointer-events-none absolute -bottom-12 -right-12 h-40 w-40 rounded-full bg-primary/5 blur-3xl transition-opacity group-hover:opacity-100" />
