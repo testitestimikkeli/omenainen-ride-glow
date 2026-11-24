@@ -13,6 +13,7 @@
 - [x] Add a WhatsApp order link for 040 350 15 15 (plain wa.me/358403501515, no prewritten message): hero pill, sticky bar icon, contact card, footer
 - [x] Kela numbers updated: Kymenlaakso 0800 414 720 and Päijät-Häme 0800 414 740, both callable and both shown; old 0800 415 750 removed everywhere
 - [x] Add Toyota bZ4X Touring (1+4, fully electric, photo ITL-298) and Ford Transit Custom (1+8, 2 wheelchair spaces or 4 passengers + 1 stretcher, lift max 350 kg, photo FRM-524) to /fleet
+- [x] Kela call buttons (hero + sticky bar) say only "Tilaa Kela-taksi" / "Order a Kela taxi" and open the same two-number menu
 - [ ] Swap the ITL-298 / FRM-524 placeholder pictures for the real photos as soon as they are uploaded
 
 Awaiting user:

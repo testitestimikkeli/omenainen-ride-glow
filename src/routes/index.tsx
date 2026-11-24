@@ -129,7 +129,7 @@ function HomePage() {
                 triggerClassName="glow-kela inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-kela px-6 py-4 text-base font-bold text-kela-foreground transition-transform hover:scale-[1.03] sm:w-auto"
               >
                 <Phone className="h-5 w-5" />
-                {t("cta_kela_full")}
+                {t("cta_kela_order")}
               </KelaMenu>
             </div>
             <a

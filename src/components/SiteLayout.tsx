@@ -137,8 +137,7 @@ function StickyCallBar() {
           <span className="grid h-7 w-7 place-items-center rounded-full bg-kela-foreground/10 max-sm:hidden">
             <Phone className="h-3.5 w-3.5" />
           </span>
-          <span className="hidden sm:inline">{t("cta_kela_full")}</span>
-          <span className="sm:hidden">Kela 0800 414 720</span>
+          <span>{t("cta_kela_order")}</span>
         </KelaMenu>
         <a
           href={WA_URL}
