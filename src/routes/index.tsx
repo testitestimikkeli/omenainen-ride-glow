@@ -259,7 +259,7 @@ function HomePage() {
       </Section>
 
       {/* STATS */}
-      <Section>
+      <Section className="!py-0">
         <FadeIn>
           <div className="glass relative overflow-hidden rounded-[2rem] p-10 sm:p-14">
             <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-primary/20 blur-3xl" />
