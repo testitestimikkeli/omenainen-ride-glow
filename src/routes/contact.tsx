@@ -47,7 +47,7 @@ function ContactContent() {
   const { t, lang } = useI18n();
   return (
     <>
-      <Section>
+      <Section className="!pb-0">
         <FadeIn>
           <p className="text-sm font-semibold uppercase tracking-widest text-primary">
             {t("nav_contact")}
