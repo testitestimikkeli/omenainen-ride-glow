@@ -10,7 +10,7 @@ export const Route = createFileRoute("/pricing")({
       {
         name: "description",
         content:
-          "Selkeät taksihinnat Kymenlaaksossa. Lähtömaksut, kilometri- ja aikahinnat sekä lisämaksut.",
+          "Selkeät taksihinnat Kouvolassa, Kotkassa, Haminassa ja Iitissä. Lähtömaksut, kilometri- ja aikahinnat sekä lisämaksut.",
       },
     ],
   }),

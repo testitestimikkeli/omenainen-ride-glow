@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
+import { useEffect } from "react";
 import {
   Phone,
   Car,
@@ -14,19 +15,40 @@ import {
   Sun,
   Moon,
 } from "lucide-react";
-import { SiteLayout, Section, FadeIn, KelaMenu, WA_URL } from "@/components/SiteLayout";
+import { SiteLayout, Section, FadeIn, KelaButton, WA_URL } from "@/components/SiteLayout";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { useI18n } from "@/lib/i18n";
+import { kelaAreas, kelaTel } from "@/config/kela";
 import heroAsset from "@/assets/hero-octavia.jpg.asset.json";
+
+const HOME_DESC_FI =
+  "Omenaisen Taksit – luotettava taksi Kouvolassa, Kotkassa, Haminassa ja Iitissä 24/7. Tilaa: 040 350 15 15. Kela-taksit ja esteettömät kuljetukset.";
+const HOME_DESC_EN =
+  "Omenaisen Taksit – reliable 24/7 taxi in Kouvola, Kotka, Hamina and Iitti. Book: +358 40 350 1515. Kela taxis and accessible transport.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Omenaisen Taksit — Taksi Kotka & Kouvola 24/7" },
+      { title: "Omenaisen Taksit — Taksi Kouvola, Kotka, Hamina & Iitti 24/7" },
+      { name: "description", content: HOME_DESC_FI },
+      { property: "og:title", content: "Omenaisen Taksit — Taksi Kouvola, Kotka, Hamina & Iitti 24/7" },
+      { property: "og:description", content: HOME_DESC_FI },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    scripts: [
       {
-        name: "description",
-        content:
-          "Tilaa luotettava taksi Kymenlaaksossa. Premium-kalusto, esteettömät kuljetukset ja Kela-taksit. Soita 040 350 15 15.",
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          name: "Omenaisen Taksit",
+          telephone: "+358403501515",
+          email: "taksi@omenainen.fi",
+          address: { "@type": "PostalAddress", streetAddress: "Puhjontie 17 A 17", addressLocality: "Kouvola", addressCountry: "FI" },
+          areaServed: ["Kouvola", "Kotka", "Hamina", "Iitti"].map((name) => ({ "@type": "City", name })),
+          openingHours: "Mo-Su 00:00-24:00",
+        }),
       },
     ],
   }),
@@ -34,7 +56,10 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  useEffect(() => {
+    document.querySelector('meta[name="description"]')?.setAttribute("content", lang === "en" ? HOME_DESC_EN : HOME_DESC_FI);
+  }, [lang]);
 
   const trust = [
     { icon: ShieldCheck, label: t("trust_strong") },
@@ -114,34 +139,36 @@ function HomePage() {
               {t("hero_subtitle")}
             </p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a
                 href="tel:0403501515"
-                className="glow-primary group inline-flex items-center justify-center gap-3 rounded-2xl bg-primary px-6 py-4 text-base font-bold text-primary-foreground transition-transform hover:scale-[1.03]"
+                className="glow-primary group order-1 inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-primary px-6 py-4 text-base font-bold text-primary-foreground transition-transform hover:scale-[1.03] sm:w-auto"
               >
                 <Phone className="h-5 w-5" />
                 {t("cta_standard_full")}
                 <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </a>
-              <KelaMenu
-                panelPlacement="down"
-                align="right"
-                triggerClassName="glow-kela inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-kela px-6 py-4 text-base font-bold text-kela-foreground transition-transform hover:scale-[1.03] sm:w-auto"
+              {kelaAreas.map((a, i) => (
+                <KelaButton
+                  key={a.id}
+                  areaId={a.id}
+                  className={`glow-kela inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-kela px-6 py-4 text-base font-bold text-kela-foreground transition-transform hover:scale-[1.03] sm:w-auto ${i === 0 ? "order-3" : "order-4"} sm:order-2`}
+                >
+                  <Phone className="h-5 w-5" />
+                  {t("kela_btn_prefix")} {a.name[lang]}: {a.number}
+                </KelaButton>
+              ))}
+              <a
+                href={WA_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass group order-2 inline-flex w-full items-center justify-center gap-2.5 rounded-2xl px-4 py-3.5 text-sm font-semibold text-foreground transition-colors hover:text-primary sm:order-5 sm:w-fit sm:basis-auto sm:rounded-full sm:py-2.5"
               >
-                <Phone className="h-5 w-5" />
-                {t("cta_kela_order")}
-              </KelaMenu>
+                <WhatsAppIcon className="h-4 w-4 text-primary" />
+                {t("cta_whatsapp")}
+                <span className="font-semibold text-foreground/75">040 350 15 15</span>
+              </a>
             </div>
-            <a
-              href={WA_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass group mt-3 inline-flex w-fit items-center gap-2.5 rounded-full px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:text-primary"
-            >
-              <WhatsAppIcon className="h-4 w-4 text-primary" />
-              {t("cta_whatsapp")}
-              <span className="font-semibold text-foreground/75">040 350 15 15</span>
-            </a>
           </motion.div>
         </div>
       </section>
@@ -209,20 +236,15 @@ function HomePage() {
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
                   {isKela && (
                     <div className="mt-5 flex flex-wrap items-center gap-2">
-                      <a
-                        href="tel:0800414720"
-                        className="inline-flex items-center gap-2 rounded-full bg-kela/15 px-3 py-1.5 text-xs font-bold text-kela transition-colors hover:bg-kela/25"
-                      >
-                        <Phone className="h-3 w-3" /> {t("kela_region_kymenlaakso")} ·{" "}
-                        {t("kela_num_kymenlaakso")}
-                      </a>
-                      <a
-                        href="tel:0800414740"
-                        className="inline-flex items-center gap-2 rounded-full bg-kela/15 px-3 py-1.5 text-xs font-bold text-kela transition-colors hover:bg-kela/25"
-                      >
-                        <Phone className="h-3 w-3" /> {t("kela_region_paijathame")} ·{" "}
-                        {t("kela_num_paijathame")}
-                      </a>
+                      {kelaAreas.map((a) => (
+                        <a
+                          key={a.id}
+                          href={kelaTel(a.number)}
+                          className="inline-flex items-center gap-2 rounded-full bg-kela/15 px-3 py-1.5 text-xs font-bold text-kela transition-colors hover:bg-kela/25"
+                        >
+                          <Phone className="h-3 w-3" /> {a.name[lang]} · {a.number}
+                        </a>
+                      ))}
                     </div>
                   )}
                   <div className="pointer-events-none absolute -bottom-12 -right-12 h-40 w-40 rounded-full bg-primary/5 blur-3xl transition-opacity group-hover:opacity-100" />

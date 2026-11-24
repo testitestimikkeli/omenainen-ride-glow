@@ -1,0 +1,1 @@
+- Kela numbers/areas live only in src/config/kela.ts; components read from it so numbers change in one place.

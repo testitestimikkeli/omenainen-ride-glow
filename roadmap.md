@@ -22,3 +22,12 @@ Awaiting user:
 - Whether to clean the "GLE VIP" badge and "Carport" window text from the Ford Connect photo
 - Whether to hide the sticky bottom phone bar while the hero's own phone buttons are visible
 - Whether the navbar logo should keep the exact original rust-orange or stay brightened for the dark bar
+
+Muutosprompti v2 (Pasin palaute):
+- [x] Kela-numerot yhteen config-tiedostoon + Kela-inforuutu (modaali / alapaneeli)
+- [x] Hero: uusi leipäteksti, kaksi Kela-nappia jotka avaavat inforuudun
+- [x] Yhteystiedot: Kela-kortti alueittain + Turvaposti-kortti, footer-linkki
+- [x] Kotka & Hamina kaikkiin toimialuelistoihin, meta + areaServed
+- [x] Kalusto: Toyota / Transit tekstit, kuvat public/fleet + fallback
+- [ ] Pasin 10 toivetaksitunnusta → src/config/kela.ts (odottaa Pasia)
+- [ ] Oikeat kuvat public/fleet/ITL-298.jpg ja FRM-524.jpg (odottaa kuvia)

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Users, Accessibility, Briefcase, Zap } from "lucide-react";
+import { Users, Accessibility, Briefcase, Zap, Check } from "lucide-react";
 import { SiteLayout, Section, FadeIn } from "@/components/SiteLayout";
 import { useI18n } from "@/lib/i18n";
 import octaviaAsset from "@/assets/fleet-octavia.jpg.asset.json";
@@ -10,8 +10,6 @@ import transitAsset from "@/assets/fleet-frm-524.jpg.asset.json";
 
 const octavia = octaviaAsset.url;
 const ford = fordAsset.url;
-const bz4x = bz4xAsset.url;
-const transit = transitAsset.url;
 
 export const Route = createFileRoute("/fleet")({
   head: () => ({
@@ -28,9 +26,21 @@ export const Route = createFileRoute("/fleet")({
 });
 
 function FleetPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const en = lang === "en";
 
-  const cars = [
+  const cars: {
+    img: string;
+    fallback?: string;
+    alt?: string;
+    name: string;
+    tag: string;
+    seats?: string;
+    icon: typeof Users;
+    pos: string;
+    desc: string;
+    features?: string[];
+  }[] = [
     {
       img: octavia,
       name: "Skoda Octavia",
@@ -50,13 +60,17 @@ function FleetPage() {
       desc: "Sama tilava Octavia-farmari tummansinisenä. Runsas tavaratila ja mukava matka – arkikuljetuksiin ja matkatavaroille.",
     },
     {
-      img: bz4x,
+      img: "/fleet/ITL-298.jpg",
+      fallback: bz4xAsset.url,
+      alt: en ? "Toyota bZ4X Touring fully electric taxi" : "Toyota bZ4X Touring -täyssähkötaksi",
       name: "Toyota bZ4X Touring",
-      tag: "Täyssähkö · Farmari",
-      seats: "1+4",
+      tag: en ? "Fully electric" : "Täyssähkö",
+      seats: en ? "4 passengers" : "4 matkustajaa",
       icon: Zap,
       pos: "50% 50%",
-      desc: "Täyssähkö Toyota bZ4X Touring: hiljainen ja päästötön kyyti arkeen ja juhlaan. Tilava farmari 1+4 matkustajalle.",
+      desc: en
+        ? "A quiet, zero-emission electric car for everyday trips and longer journeys."
+        : "Hiljainen ja päästötön täyssähköauto arkeen ja pidemmille matkoille.",
     },
     {
       img: ford,
@@ -68,13 +82,19 @@ function FleetPage() {
       desc: "Pienempi esteetön taksi: 6 paikkaa tai 5 paikkaa + 1 pyörätuoli.",
     },
     {
-      img: transit,
+      img: "/fleet/FRM-524.jpg",
+      fallback: transitAsset.url,
+      alt: en ? "Accessible Ford Transit Custom van with wheelchair lift" : "Esteetön Ford Transit Custom -tila-auto pyörätuolihissillä",
       name: "Ford Transit Custom",
-      tag: "Esteetön · Iso",
-      seats: "1+8",
+      tag: en ? "Accessible" : "Esteetön",
       icon: Accessibility,
       pos: "50% 50%",
-      desc: "Iso esteetön taksi: 1+8 matkustajaa, 2 pyörätuolipaikkaa tai 4 matkustajaa + 1 paaripaikka. Hissi max 350 kg.",
+      desc: en
+        ? "An accessible passenger van for groups, wheelchair users and stretcher transport."
+        : "Esteetön tila-auto ryhmille, pyörätuolin käyttäjille ja paarikuljetuksiin.",
+      features: en
+        ? ["Up to 8 passengers", "2 wheelchair spaces", "Stretcher transport: 4 passengers + 1 stretcher", "Wheelchair lift, max 350 kg"]
+        : ["Enintään 8 matkustajaa", "2 pyörätuolipaikkaa", "Paarikuljetus: 4 matkustajaa + paaripaikka", "Pyörätuolihissi, max 350 kg"],
     },
   ];
 
@@ -98,7 +118,13 @@ function FleetPage() {
                 <div className="relative aspect-[16/10] overflow-hidden bg-card">
                   <img
                     src={c.img}
-                    alt={`${c.name}, ${c.tag}`}
+                    alt={c.alt ?? `${c.name}, ${c.tag}`}
+                    ref={(el) => {
+                      if (el && c.fallback && el.complete && el.naturalWidth === 0) el.src = c.fallback;
+                    }}
+                    onError={(e) => {
+                      if (c.fallback && !e.currentTarget.src.endsWith(c.fallback)) e.currentTarget.src = c.fallback;
+                    }}
                     loading="lazy"
                     width={1280}
                     height={800}
@@ -115,11 +141,22 @@ function FleetPage() {
                 <div className="p-6">
                   <div className="flex items-start justify-between gap-3">
                     <h2 className="text-2xl font-bold">{c.name}</h2>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-primary/15 px-2.5 py-1 text-xs font-bold text-primary">
-                      <Users className="h-3 w-3" /> {c.seats}
-                    </span>
+                    {c.seats && (
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-primary/15 px-2.5 py-1 text-xs font-bold text-primary">
+                        <Users className="h-3 w-3" /> {c.seats}
+                      </span>
+                    )}
                   </div>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{c.desc}</p>
+                  {c.features && (
+                    <ul className="mt-4 space-y-1.5">
+                      {c.features.map((f) => (
+                        <li key={f} className="flex items-start gap-2 text-sm text-foreground/90">
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> {f}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               </article>
             </FadeIn>
