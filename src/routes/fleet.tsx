@@ -152,9 +152,9 @@ function FleetPage() {
         </div>
 
         <FadeIn delay={0.2}>
-          <div className="glass mt-10 rounded-3xl p-8">
+          <div className="glass mt-8 rounded-3xl px-6 py-5">
             <h3 className="text-xl font-bold">Pikkubussit 10–22 henkilölle</h3>
-            <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+            <p className="mt-1.5 text-sm text-muted-foreground">
               Suuremmille ryhmille järjestämme kuljetukset yhteistyöverkostomme kautta.
               Ota yhteyttä — räätälöimme ratkaisun tarpeisiisi.
             </p>
