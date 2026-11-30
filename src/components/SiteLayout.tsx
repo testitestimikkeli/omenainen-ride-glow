@@ -250,6 +250,17 @@ function Footer() {
         <p>© {new Date().getFullYear()} Omenaisen Taksit. {t("footer_rights")}</p>
 
       </div>
+      <p className="mx-auto mt-5 max-w-6xl text-center text-xs tracking-wide text-muted-foreground/80">
+        Powered by{" "}
+        <a
+          href="https://michelmedia.fi/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-foreground/85 underline decoration-primary/30 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary/70"
+        >
+          MichelMedia
+        </a>
+      </p>
     </footer>
   );
 }
