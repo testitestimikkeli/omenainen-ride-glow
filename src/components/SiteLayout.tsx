@@ -210,9 +210,6 @@ function Footer() {
               <Lock className="h-4 w-4 text-primary" /> {t("turva_title")}
             </a>
           </div>
-          <div className="mt-6 inline-block py-[14px] pr-[14px]">
-            <img src="/badges/avainlippu-nega.png" alt={t("avainlippu_alt")} width={673} height={426} loading="lazy" decoding="async" className="h-14 w-auto" />
-          </div>
         </div>
         <div>
           <h4 className="text-sm font-semibold text-foreground">{t("contact_kouvola")} & {t("contact_kotka")}</h4>
@@ -237,11 +234,16 @@ function Footer() {
         </div>
         <div>
           <h4 className="text-sm font-semibold text-foreground">{t("contact_billing")}</h4>
-          <ul className="mt-3 space-y-1.5 text-xs text-muted-foreground">
-            <li>{t("contact_billing_op_label")}: Maventa</li>
-            <li>{t("contact_billing_op")}: 003711352079</li>
-            <li>{t("contact_billing_ovt")}: 003721291126</li>
-          </ul>
+          <div className="mt-3 flex items-start gap-4">
+            <ul className="min-w-0 space-y-1.5 text-xs text-muted-foreground">
+              <li>{t("contact_billing_op_label")}: Maventa</li>
+              <li>{t("contact_billing_op")}: 003711352079</li>
+              <li>{t("contact_billing_ovt")}: 003721291126</li>
+            </ul>
+            <div className="shrink-0 p-[14px] -mt-[14px]">
+              <img src="/badges/avainlippu-nega.png" alt={t("avainlippu_alt")} width={673} height={426} loading="lazy" decoding="async" className="h-14 w-auto" />
+            </div>
+          </div>
         </div>
       </div>
       <div className="mx-auto mt-12 flex max-w-6xl flex-wrap items-center justify-between gap-3 border-t border-white/5 pt-6 text-xs text-muted-foreground">
