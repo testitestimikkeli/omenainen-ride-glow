@@ -31,5 +31,5 @@ Muutosprompti v2 (Pasin palaute):
 - [x] Yhteystiedot: Kela-kortti alueittain + Turvaposti-kortti, footer-linkki
 - [x] Kotka & Hamina kaikkiin toimialuelistoihin, meta + areaServed
 - [x] Kalusto: Toyota / Transit tekstit, kuvat public/fleet + fallback
-- [ ] Pasin 10 toivetaksitunnusta → src/config/kela.ts (odottaa Pasia)
+- [x] Toivetaksit alueittain Kela-inforuutuun + Avainlippu-merkki (tilastopalkki, footer)
 - [ ] Oikeat kuvat public/fleet/ITL-298.jpg ja FRM-524.jpg (odottaa kuvia)

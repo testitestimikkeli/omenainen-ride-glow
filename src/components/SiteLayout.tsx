@@ -210,6 +210,9 @@ function Footer() {
               <Lock className="h-4 w-4 text-primary" /> {t("turva_title")}
             </a>
           </div>
+          <div className="mt-6 inline-block py-[14px] pr-[14px]">
+            <img src="/badges/avainlippu-nega.png" alt={t("avainlippu_alt")} width={673} height={426} loading="lazy" decoding="async" className="h-14 w-auto" />
+          </div>
         </div>
         <div>
           <h4 className="text-sm font-semibold text-foreground">{t("contact_kouvola")} & {t("contact_kotka")}</h4>

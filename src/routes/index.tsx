@@ -264,7 +264,7 @@ function HomePage() {
           <div className="glass relative overflow-hidden rounded-[2rem] p-10 sm:p-14">
             <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-primary/20 blur-3xl" />
             <div className="absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-kela/15 blur-3xl" />
-            <div className="relative grid gap-10 md:grid-cols-3">
+            <div className="relative grid gap-10 md:grid-cols-4">
               {[
                 { n: "24/7", l: t("trust_24h") },
                 { n: "10+", l: "Autoa kalustossa" },
@@ -275,6 +275,12 @@ function HomePage() {
                   <div className="mt-2 text-sm font-medium text-muted-foreground">{s.l}</div>
                 </div>
               ))}
+              <div className="flex flex-col items-center justify-center md:items-start">
+                <div className="p-5">
+                  <img src="/badges/avainlippu-nega.png" alt={t("avainlippu_alt")} width={673} height={426} loading="lazy" decoding="async" className="h-16 w-auto md:h-20" />
+                </div>
+                <div className="text-sm font-medium text-muted-foreground">{t("avainlippu_lupa")}</div>
+              </div>
             </div>
           </div>
         </FadeIn>
