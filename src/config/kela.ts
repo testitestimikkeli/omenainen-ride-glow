@@ -21,7 +21,7 @@ export const kelaAreas = [
     desc: { fi: "Päijät-Hämeen Kela-kuljetusten matkatilaukset", en: "Kela transport bookings for the Päijät-Häme region" },
     number: "0800 414 740",
     toivetaksit: [
-      { tunnus: "8417", nimi: "Pasi" },
+      { tunnus: "8418", nimi: "Pasi" },
       { tunnus: "8429", nimi: "Mika" },
     ] as Toivetaksi[],
   },
