@@ -30,7 +30,7 @@ export const translations = {
       "Pyörätuoli- ja paaritaksit turvalliseen liikkumiseen. Ford Connect (5+1): 6 paikkaa tai 5 paikkaa + 1 pyörätuoli. Ford Transit Custom: 1+8, 2 pyörätuolipaikkaa tai 4 matkustajaa + 1 paaripaikka, hissi max 350 kg.",
     srv_kela_title: "Kela-kuljetukset",
     srv_kela_desc:
-      "Maksuttomat Kela-kuljetukset Kouvolasta, Kotkasta, Haminasta ja Iitistä sekä Päijät-Hämeestä. Tilaa sen maakunnan numerosta, josta matkasi alkaa, ja muista kertoa toivetaksitunnus. Välityspalvelu: 0ride.",
+      "Maksuttomat Kela-kuljetukset Kouvolasta, Kotkasta, Haminasta ja Iitistä sekä Päijät-Hämeestä. Tilaa sen maakunnan numerosta, josta matkasi alkaa, ja muista kertoa toivetaksitunnus. Välityspalvelu: Lahden Aluetaksi.",
     fleet_title: "Monipuolinen Kalustomme",
     fleet_sub: "Tyylikkäitä premium-autoja sekä esteettömiä erikoiskalustoja.",
     pricing_title: "Hinnasto",
@@ -86,6 +86,12 @@ export const translations = {
     turva_strong: "Vahva tunnistautuminen",
     contact_kela_title: "Kela-taksi (maksuton)",
     available_now: "Saatavilla nyt",
+    consent_label: "Evästeasetukset",
+    consent_text:
+      "Käytämme Google Analyticsia sivuston kehittämiseen vain, jos annat siihen luvan. Valintasi voit muuttaa milloin tahansa sivun alalaidasta.",
+    consent_accept: "Hyväksy analytiikka",
+    consent_essential: "Vain välttämättömät",
+    privacy_link: "Tietosuojaseloste",
   },
   en: {
     nav_home: "Home",
@@ -116,7 +122,7 @@ export const translations = {
       "Wheelchair and stretcher accessible vehicles for safe transit. Ford Connect (5+1): 6 seats or 5 seats + 1 wheelchair. Ford Transit Custom: 1+8, 2 wheelchair spaces or 4 passengers + 1 stretcher space, lift max 350 kg.",
     srv_kela_title: "Kela (Medical) Transport",
     srv_kela_desc:
-      "Free Kela transport from Kouvola, Kotka, Hamina and Iitti as well as Päijät-Häme. Book from the number of the region where your trip starts and remember to give your preferred taxi ID. Dispatch: 0ride.",
+      "Free Kela transport from Kouvola, Kotka, Hamina and Iitti as well as Päijät-Häme. Book from the number of the region where your trip starts and remember to give your preferred taxi ID. Dispatch service: Lahden Aluetaksi.",
     fleet_title: "Our Versatile Fleet",
     fleet_sub: "Stylish premium cars and specialized accessible vehicles.",
     pricing_title: "Pricing",
@@ -172,6 +178,12 @@ export const translations = {
     turva_strong: "Strong authentication",
     contact_kela_title: "Kela taxi (free of charge)",
     available_now: "Available now",
+    consent_label: "Cookie settings",
+    consent_text:
+      "We use Google Analytics to improve the site only with your permission. You can change your choice at any time at the bottom of the page.",
+    consent_accept: "Accept analytics",
+    consent_essential: "Essential only",
+    privacy_link: "Privacy policy",
   },
 } as const;
 

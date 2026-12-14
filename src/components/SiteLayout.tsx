@@ -6,6 +6,8 @@ import { KelaInfoProvider, useKelaInfo } from "@/components/KelaInfo";
 import { useI18n, type Lang } from "@/lib/i18n";
 import logo from "@/assets/logo-dark.png";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { CookieConsentProvider, useCookieConsent } from "@/components/CookieConsent";
+import { trackEvent } from "@/lib/analytics";
 
 const PHONE_STD = "0403501515";
 export const WA_URL = "https://wa.me/358403501515";
@@ -118,6 +120,7 @@ function StickyCallBar() {
       >
         <a
           href={`tel:${PHONE_STD}`}
+          onClick={() => trackEvent("click_call", { type: "taxi" })}
           className="group glow-primary flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-3 py-3.5 text-sm font-bold text-primary-foreground transition-transform hover:scale-[1.02] sm:text-base"
         >
           <span className="relative grid h-7 w-7 place-items-center rounded-full bg-primary-foreground/10">
@@ -137,6 +140,7 @@ function StickyCallBar() {
         </KelaButton>
         <a
           href={WA_URL}
+          onClick={() => trackEvent("click_whatsapp")}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={t("cta_whatsapp")}
@@ -172,6 +176,7 @@ export const TURVA_STRONG_URL = "https://www.turvaposti.fi/vahvatunnistaminen/ta
 
 function Footer() {
   const { t } = useI18n();
+  const { openSettings } = useCookieConsent();
   return (
     <footer className="relative mt-16 border-t border-white/5 px-4 pb-32 pt-12">
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[minmax(0,380px)_minmax(0,190px)_minmax(0,290px)] md:justify-between">
@@ -187,11 +192,12 @@ function Footer() {
           </div>
           <p className="mt-3 max-w-sm text-sm text-muted-foreground">{t("footer_tag")}</p>
           <div className="mt-4 flex flex-wrap gap-3 text-sm">
-            <a href="tel:0403501515" className="inline-flex items-center gap-2 text-foreground/90 hover:text-primary">
+            <a href="tel:0403501515" onClick={() => trackEvent("click_call", { type: "taxi" })} className="inline-flex items-center gap-2 text-foreground/90 hover:text-primary">
               <Phone className="h-4 w-4 text-primary" /> 040 350 15 15
             </a>
             <a
               href={WA_URL}
+              onClick={() => trackEvent("click_whatsapp")}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-foreground/90 hover:text-primary"
@@ -203,6 +209,7 @@ function Footer() {
             </a>
             <a
               href={TURVA_URL}
+              onClick={() => trackEvent("click_turvaposti")}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-foreground/90 hover:text-primary"
@@ -248,7 +255,14 @@ function Footer() {
       </div>
       <div className="mx-auto mt-12 flex max-w-6xl flex-wrap items-center justify-between gap-3 border-t border-white/5 pt-6 text-xs text-muted-foreground">
         <p>© {new Date().getFullYear()} Omenaisen Taksit. {t("footer_rights")}</p>
-
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <Link to="/tietosuoja" className="transition-colors hover:text-primary">
+            {t("privacy_link")}
+          </Link>
+          <button type="button" onClick={openSettings} className="transition-colors hover:text-primary">
+            {t("consent_label")}
+          </button>
+        </div>
       </div>
       <p className="mx-auto mt-5 max-w-6xl text-center text-xs tracking-wide text-muted-foreground/80">
         Powered by{" "}
@@ -268,12 +282,14 @@ function Footer() {
 export function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <KelaInfoProvider>
-      <div className="relative min-h-screen overflow-x-hidden">
-        <Navbar />
-        <main className="pt-24">{children}</main>
-        <Footer />
-        <StickyCallBar />
-      </div>
+      <CookieConsentProvider>
+        <div className="relative min-h-screen overflow-x-hidden">
+          <Navbar />
+          <main className="pt-24">{children}</main>
+          <Footer />
+          <StickyCallBar />
+        </div>
+      </CookieConsentProvider>
     </KelaInfoProvider>
   );
 }

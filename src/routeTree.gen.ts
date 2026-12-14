@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FleetRouteImport } from './routes/fleet'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as TietosuojaRouteImport } from './routes/tietosuoja'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +35,25 @@ const PricingRoute = PricingRouteImport.update({
   path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TietosuojaRoute = TietosuojaRouteImport.update({
+  id: '/tietosuoja',
+  path: '/tietosuoja',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/fleet': typeof FleetRoute
   '/pricing': typeof PricingRoute
+  '/tietosuoja': typeof TietosuojaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/fleet': typeof FleetRoute
   '/pricing': typeof PricingRoute
+  '/tietosuoja': typeof TietosuojaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +61,14 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/fleet': typeof FleetRoute
   '/pricing': typeof PricingRoute
+  '/tietosuoja': typeof TietosuojaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/contact' | '/fleet' | '/pricing'
+  fullPaths: '/' | '/contact' | '/fleet' | '/pricing' | '/tietosuoja'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contact' | '/fleet' | '/pricing'
-  id: '__root__' | '/' | '/contact' | '/fleet' | '/pricing'
+  to: '/' | '/contact' | '/fleet' | '/pricing' | '/tietosuoja'
+  id: '__root__' | '/' | '/contact' | '/fleet' | '/pricing' | '/tietosuoja'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +76,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   FleetRoute: typeof FleetRoute
   PricingRoute: typeof PricingRoute
+  TietosuojaRoute: typeof TietosuojaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +109,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tietosuoja': {
+      id: '/tietosuoja'
+      path: '/tietosuoja'
+      fullPath: '/tietosuoja'
+      preLoaderRoute: typeof TietosuojaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +124,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   FleetRoute: FleetRoute,
   PricingRoute: PricingRoute,
+  TietosuojaRoute: TietosuojaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

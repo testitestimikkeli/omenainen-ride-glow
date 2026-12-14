@@ -3,6 +3,7 @@ import { createContext, useContext, useRef, useState, type ReactNode } from "rea
 import { Phone, X } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { kelaAreas, kelaTel } from "@/config/kela";
+import { trackEvent } from "@/lib/analytics";
 
 type Ctx = { openKela: (areaId?: string) => void };
 const KelaCtx = createContext<Ctx | null>(null);
@@ -20,7 +21,7 @@ export function KelaInfoProvider({ children }: { children: ReactNode }) {
   const opener = useRef<HTMLElement | null>(null);
 
   return (
-    <KelaCtx.Provider value={{ openKela: (id) => { opener.current = document.activeElement as HTMLElement | null; setArea(id); setOpen(true); } }}>
+    <KelaCtx.Provider value={{ openKela: (id) => { opener.current = document.activeElement as HTMLElement | null; setArea(id); setOpen(true); trackEvent("open_kela_info", { area: id ?? "all" }); } }}>
       {children}
       <Dialog.Root open={open} onOpenChange={setOpen}>
         <Dialog.Portal>
@@ -66,6 +67,7 @@ export function KelaInfoProvider({ children }: { children: ReactNode }) {
                     <p className="mt-1 text-sm text-muted-foreground">{a.desc[lang]}</p>
                     <a
                       href={kelaTel(a.number)}
+                      onClick={() => trackEvent("click_call", { type: "kela", area: a.id })}
                       className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-kela px-4 py-3.5 text-base font-bold text-kela-foreground transition-transform hover:scale-[1.02]"
                     >
                       <Phone className="h-5 w-5" /> {t("kela_call")} {a.number}

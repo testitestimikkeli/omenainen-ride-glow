@@ -19,6 +19,8 @@ import { SiteLayout, Section, FadeIn, KelaButton, WA_URL } from "@/components/Si
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { useI18n } from "@/lib/i18n";
 import { kelaAreas, kelaTel } from "@/config/kela";
+import { trackEvent } from "@/lib/analytics";
+import { SITE_URL, canonical } from "@/config/site";
 import heroAsset from "@/assets/hero-octavia.jpg.asset.json";
 
 const HOME_DESC_FI =
@@ -36,6 +38,7 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [canonical("/")],
     scripts: [
       {
         type: "application/ld+json",
@@ -43,6 +46,7 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "LocalBusiness",
           name: "Omenaisen Taksit",
+          url: SITE_URL,
           telephone: "+358403501515",
           email: "taksi@omenainen.fi",
           address: { "@type": "PostalAddress", streetAddress: "Puhjontie 17 A 17", addressLocality: "Kouvola", addressCountry: "FI" },
@@ -142,6 +146,7 @@ function HomePage() {
             <div className="mt-8 grid max-w-4xl gap-3 sm:grid-cols-2">
               <a
                 href="tel:0403501515"
+                onClick={() => trackEvent("click_call", { type: "taxi" })}
                 className="glow-primary group order-1 inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-primary px-6 py-4 text-base font-bold text-primary-foreground transition-transform hover:scale-[1.03]"
               >
                 <Phone className="h-5 w-5" />
@@ -163,6 +168,7 @@ function HomePage() {
               ))}
               <a
                 href={WA_URL}
+                onClick={() => trackEvent("click_whatsapp")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="glass group order-2 inline-flex w-full items-center justify-center gap-2.5 rounded-2xl px-4 py-4 text-base font-semibold text-foreground transition-colors hover:text-primary sm:order-3"
@@ -243,6 +249,7 @@ function HomePage() {
                         <a
                           key={a.id}
                           href={kelaTel(a.number)}
+                          onClick={() => trackEvent("click_call", { type: "kela", area: a.id })}
                           className="inline-flex items-center gap-2 rounded-full bg-kela/15 px-3 py-1.5 text-xs font-bold text-kela transition-colors hover:bg-kela/25"
                         >
                           <Phone className="h-3 w-3" /> {a.name[lang]} · {a.number}

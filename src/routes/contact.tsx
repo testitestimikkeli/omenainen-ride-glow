@@ -5,6 +5,8 @@ import { useKelaInfo } from "@/components/KelaInfo";
 import { SiteLayout, Section, FadeIn, WA_URL, TURVA_URL, TURVA_STRONG_URL } from "@/components/SiteLayout";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { useI18n } from "@/lib/i18n";
+import { trackEvent } from "@/lib/analytics";
+import { canonical } from "@/config/site";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -16,6 +18,7 @@ export const Route = createFileRoute("/contact")({
           "Soita 040 350 15 15 tai tilaa Kela-taksi. Palvelemme Kouvolassa, Kotkassa, Haminassa ja Iitissä — toimisto Kouvolassa, varikko Kotkassa.",
       },
     ],
+    links: [canonical("/contact")],
   }),
   component: ContactPage,
 });
@@ -67,13 +70,14 @@ function ContactContent() {
               <div className="mt-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
                 Tilaa taksi
               </div>
-              <a href="tel:0403501515" className="mt-1 block">
+              <a href="tel:0403501515" onClick={() => trackEvent("click_call", { type: "taxi" })} className="mt-1 block">
                 <div className="text-3xl font-extrabold tracking-tight text-foreground transition-colors hover:text-primary">
                   040 350 15 15
                 </div>
               </a>
               <a
                 href={WA_URL}
+                onClick={() => trackEvent("click_whatsapp")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-5 inline-flex items-center gap-2 border-t border-white/5 pt-4 text-sm font-semibold text-primary transition-colors hover:text-primary/80"
@@ -97,7 +101,7 @@ function ContactContent() {
                   <div key={a.id} className="py-3 first:pt-0">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                       <span className="text-xs font-semibold uppercase tracking-widest text-kela">{a.name[lang]}</span>
-                      <a href={kelaTel(a.number)} className="text-2xl font-extrabold tracking-tight text-foreground transition-colors hover:text-kela">
+                      <a href={kelaTel(a.number)} onClick={() => trackEvent("click_call", { type: "kela", area: a.id })} className="text-2xl font-extrabold tracking-tight text-foreground transition-colors hover:text-kela">
                         {a.number}
                       </a>
                     </div>
@@ -161,6 +165,7 @@ function ContactContent() {
               <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
                 <a
                   href={TURVA_URL}
+                  onClick={() => trackEvent("click_turvaposti")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-bold text-primary-foreground transition-transform hover:scale-[1.02]"
@@ -169,6 +174,7 @@ function ContactContent() {
                 </a>
                 <a
                   href={TURVA_STRONG_URL}
+                  onClick={() => trackEvent("click_turvaposti")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-xl border border-primary/30 bg-primary/10 px-4 py-3 text-sm font-bold text-primary transition-colors hover:bg-primary/20"

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Sun, Moon, Accessibility, PawPrint, Luggage, Clock, Info } from "lucide-react";
 import { SiteLayout, Section, FadeIn } from "@/components/SiteLayout";
 import { useI18n } from "@/lib/i18n";
+import { canonical } from "@/config/site";
 
 export const Route = createFileRoute("/pricing")({
   head: () => ({
@@ -13,6 +14,7 @@ export const Route = createFileRoute("/pricing")({
           "Selkeät taksihinnat Kouvolassa, Kotkassa, Haminassa ja Iitissä. Lähtömaksut, kilometri- ja aikahinnat sekä lisämaksut.",
       },
     ],
+    links: [canonical("/pricing")],
   }),
   component: PricingPage,
 });

@@ -1,1 +1,5 @@
 - Kela numbers/areas live only in src/config/kela.ts; components read from it so numbers change in one place.
+- Analytics goes only through src/lib/analytics.ts (loadAnalytics/trackEvent/revokeAnalytics); IDs and the consent key live in src/config/analytics.ts. Why: GA must never load or fire before consent.
+- Never add inline <script> tags or dangerouslySetInnerHTML scripts (JSON-LD via head() is the only exception). Why: the launch CSP forbids inline scripts.
+- The public site origin lives in src/config/site.ts; routes build canonical links with canonical(path). Why: one place to change the domain.
+- Unit tests live in src/test and run with `bunx vitest run` (vitest.config.ts, node environment).

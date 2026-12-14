@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Users, Accessibility, Briefcase, Zap } from "lucide-react";
 import { SiteLayout, Section, FadeIn } from "@/components/SiteLayout";
 import { useI18n } from "@/lib/i18n";
+import { canonical } from "@/config/site";
 import octaviaAsset from "@/assets/fleet-octavia.jpg.asset.json";
 import octaviaBlue from "@/assets/fleet-octavia-blue-wide.jpg";
 import fordAsset from "@/assets/fleet-ford-connect.jpg.asset.json";
@@ -21,6 +22,7 @@ export const Route = createFileRoute("/fleet")({
           "Tutustu kalustomme: Skoda Octavia -farmarit valkoisena ja tummansinisenä, täyssähkö Toyota bZ4X Touring sekä esteettömät Ford Connect ja Ford Transit Custom — 1+8 matkustajaa, 2 pyörätuolipaikkaa tai paaripaikka.",
       },
     ],
+    links: [canonical("/fleet")],
   }),
   component: FleetPage,
 });
