@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, Phone, X, MapPin, Mail, ChevronDown, Lock } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { KelaInfoProvider, useKelaInfo } from "@/components/KelaInfo";
 import { useI18n, type Lang } from "@/lib/i18n";
 import logo from "@/assets/logo-dark.png";
@@ -174,8 +174,13 @@ export function KelaButton({
 export const TURVA_URL = "https://www.turvaposti.fi/viesti/taksi.omenainen@outlook.com";
 export const TURVA_STRONG_URL = "https://www.turvaposti.fi/vahvatunnistaminen/taksi.omenainen@outlook.com";
 
+const COPYRIGHT_YEAR = 2026;
+
 function Footer() {
   const { t } = useI18n();
+  // Fixed first render so server and browser HTML match; the real year is read after mount.
+  const [year, setYear] = useState(COPYRIGHT_YEAR);
+  useEffect(() => setYear(new Date().getFullYear()), []);
   const { openSettings } = useCookieConsent();
   return (
     <footer className="relative mt-16 border-t border-white/5 px-4 pb-32 pt-12">
@@ -254,7 +259,7 @@ function Footer() {
         </div>
       </div>
       <div className="mx-auto mt-12 flex max-w-6xl flex-wrap items-center justify-between gap-3 border-t border-white/5 pt-6 text-xs text-muted-foreground">
-        <p>© {new Date().getFullYear()} Omenaisen Taksit. {t("footer_rights")}</p>
+        <p>© {year} Omenaisen Taksit. {t("footer_rights")}</p>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <Link to="/tietosuoja" className="transition-colors hover:text-primary">
             {t("privacy_link")}

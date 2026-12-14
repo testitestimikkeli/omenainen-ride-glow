@@ -72,6 +72,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      // Stops iOS Safari from rewriting phone numbers into links before hydration.
+      { name: "format-detection", content: "telephone=no, date=no, email=no, address=no" },
       { title: "Omenaisen Taksit — Luotettava taksipalvelu Kymenlaaksossa 24/7" },
       {
         name: "description",
