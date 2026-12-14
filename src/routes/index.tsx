@@ -21,7 +21,6 @@ import { useI18n } from "@/lib/i18n";
 import { kelaAreas, kelaTel } from "@/config/kela";
 import { trackEvent } from "@/lib/analytics";
 import { SITE_URL, canonical } from "@/config/site";
-import heroAsset from "@/assets/hero-octavia.jpg.asset.json";
 
 const HOME_DESC_FI =
   "Omenaisen Taksit – luotettava taksi Kouvolassa, Kotkassa, Haminassa ja Iitissä 24/7. Tilaa: 040 350 15 15. Kela-taksit ja esteettömät kuljetukset.";
@@ -104,13 +103,13 @@ function HomePage() {
           className="absolute inset-0"
         >
           <img
-            src={heroAsset.url}
+            src="/images/hero-octavia.jpg"
             alt=""
             aria-hidden="true"
             className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-2xl md:hidden"
           />
           <img
-            src={heroAsset.url}
+            src="/images/hero-octavia.jpg"
             alt="Valkoinen Skoda Octavia -taksi iltahämärässä"
             width={1448}
             height={1086}

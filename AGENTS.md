@@ -3,3 +3,5 @@
 - Never add inline <script> tags or dangerouslySetInnerHTML scripts (JSON-LD via head() is the only exception). Why: the launch CSP forbids inline scripts.
 - The public site origin lives in src/config/site.ts; routes build canonical links with canonical(path). Why: one place to change the domain.
 - Unit tests live in src/test and run with `bunx vitest run` (vitest.config.ts, node environment).
+- Content Security Policy lives in `src/lib/csp.ts` and is active only in the Netlify build (`VITE_CSP=1`). Never add `'unsafe-inline'`, `'unsafe-eval'`, `'strict-dynamic'`, `*` or `https:` to `script-src`. When adding an external resource (map, video, analytics, API), add only its exact domain to the matching directive (`frame-src`, `connect-src`, `img-src`, `script-src`). Never load analytics or other scripts with inline <script> tags.
+- Site images are real files in `public/images/` (no `*.asset.json` pointers or `/__l5e/` URLs). Why: the site is deployed on Netlify, where Lovable asset URLs do not resolve.

@@ -3,14 +3,10 @@ import { Users, Accessibility, Briefcase, Zap } from "lucide-react";
 import { SiteLayout, Section, FadeIn } from "@/components/SiteLayout";
 import { useI18n } from "@/lib/i18n";
 import { canonical } from "@/config/site";
-import octaviaAsset from "@/assets/fleet-octavia.jpg.asset.json";
 import octaviaBlue from "@/assets/fleet-octavia-blue-wide.jpg";
-import fordAsset from "@/assets/fleet-ford-connect.jpg.asset.json";
-import bz4xAsset from "@/assets/fleet-itl-298.jpg.asset.json";
-import transitAsset from "@/assets/fleet-frm-524.jpg.asset.json";
 
-const octavia = octaviaAsset.url;
-const ford = fordAsset.url;
+const octavia = "/images/fleet-octavia.jpg";
+const ford = "/images/fleet-ford-connect.jpg";
 
 export const Route = createFileRoute("/fleet")({
   head: () => ({
@@ -62,7 +58,7 @@ function FleetPage() {
     },
     {
       img: "/fleet/ITL-298.jpg",
-      fallback: bz4xAsset.url,
+      fallback: "/images/fleet-itl-298.jpg",
       alt: en ? "Toyota bZ4X Touring fully electric taxi" : "Toyota bZ4X Touring -täyssähkötaksi",
       name: "Toyota bZ4X Touring",
       tag: en ? "Fully electric" : "Täyssähkö",
@@ -84,7 +80,7 @@ function FleetPage() {
     },
     {
       img: "/fleet/FRM-524.jpg",
-      fallback: transitAsset.url,
+      fallback: "/images/fleet-frm-524.jpg",
       alt: en ? "Accessible Ford Transit Custom van with wheelchair lift" : "Esteetön Ford Transit Custom -tila-auto pyörätuolihissillä",
       name: "Ford Transit Custom",
       tag: en ? "Accessible" : "Esteetön",

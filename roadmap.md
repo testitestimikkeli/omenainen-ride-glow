@@ -40,4 +40,4 @@ Julkaisuprompti (Netlify / taksi.omenainen.fi):
 - [x] Evästeilmoitus + footerin Evästeasetukset-linkki
 - [x] Tietosuojaseloste /tietosuoja (FI + EN)
 - [x] Canonicalit, sitemap.xml, robots.txt, LocalBusiness url
-- [ ] netlify.toml + CSP (kohta 5) jätetty tekemättä käyttäjän pyynnöstä; ei Lovable-julkaisua eikä staattista uudelleenrakennusta. Odottaa käyttäjän päätöstä.
+- [x] netlify.toml + nonce-CSP (vain VITE_CSP=1 -buildissa), kuvat siirretty public/images-kansioon
