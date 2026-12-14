@@ -39,5 +39,5 @@ Julkaisuprompti (Netlify / taksi.omenainen.fi):
 - [x] GA4 vain suostumuksella + tapahtumat (click_call, click_whatsapp, open_kela_info, click_turvaposti)
 - [x] Evästeilmoitus + footerin Evästeasetukset-linkki
 - [x] Tietosuojaseloste /tietosuoja (FI + EN)
-- [x] netlify.toml, canonicalit, sitemap.xml, robots.txt, LocalBusiness url
-- [ ] Netlify-julkaisu ei toimi sellaisenaan: sivusto ei ole staattinen index.html-sovellus ja sen runko käyttää inline-skriptejä, jotka annettu CSP estää (odottaa käyttäjän päätöstä)
+- [x] Canonicalit, sitemap.xml, robots.txt, LocalBusiness url
+- [ ] netlify.toml + CSP (kohta 5) jätetty tekemättä käyttäjän pyynnöstä; ei Lovable-julkaisua eikä staattista uudelleenrakennusta. Odottaa käyttäjän päätöstä.
