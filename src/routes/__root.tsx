@@ -85,8 +85,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Omenaisen Taksit — Luotettava taksipalvelu Kymenlaaksossa 24/7" },
       { name: "twitter:description", content: "Luotettava taksi Kouvolassa, Kotkassa, Haminassa ja Iitissä 24/7. Tilaa 040 350 15 15." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/587c8a4c-94e5-49f1-9879-cdad4bd7ce11/id-preview-88b88561--3b14b547-57e5-4afd-9d57-f4204d6b72aa.lovable.app-1781178620929.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/587c8a4c-94e5-49f1-9879-cdad4bd7ce11/id-preview-88b88561--3b14b547-57e5-4afd-9d57-f4204d6b72aa.lovable.app-1781178620929.png" },
+      { property: "og:image", content: "https://taksi.omenainen.fi/images/hero-octavia.jpg" },
+      { property: "og:image:alt", content: "Omenaisen Taksit – taksi Kouvolassa ja Kymenlaaksossa" },
+      { name: "twitter:image", content: "https://taksi.omenainen.fi/images/hero-octavia.jpg" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

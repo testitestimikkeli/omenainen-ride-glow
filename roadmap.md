@@ -32,7 +32,7 @@ Muutosprompti v2 (Pasin palaute):
 - [x] Kotka & Hamina kaikkiin toimialuelistoihin, meta + areaServed
 - [x] Kalusto: Toyota / Transit tekstit, kuvat public/fleet + fallback
 - [x] Toivetaksit alueittain Kela-inforuutuun + Avainlippu-merkki (tilastopalkki, footer)
-- [ ] Oikeat kuvat public/fleet/ITL-298.jpg ja FRM-524.jpg (odottaa kuvia)
+- [ ] Oikeat kuvat tiedostojen public/images/fleet-itl-298.jpg ja fleet-frm-524.jpg tilalle samoilla nimillä (odottaa kuvia)
 
 Julkaisuprompti (Netlify / taksi.omenainen.fi):
 - [x] Välityspalvelu: Lahden Aluetaksi (FI + EN)

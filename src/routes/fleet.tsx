@@ -29,7 +29,6 @@ function FleetPage() {
 
   const cars: {
     img: string;
-    fallback?: string;
     alt?: string;
     name: string;
     tag: string;
@@ -57,8 +56,7 @@ function FleetPage() {
       desc: "Sama tilava Octavia-farmari tummansinisenä. Runsas tavaratila ja mukava matka – arkikuljetuksiin ja matkatavaroille.",
     },
     {
-      img: "/fleet/ITL-298.jpg",
-      fallback: "/images/fleet-itl-298.jpg",
+      img: "/images/fleet-itl-298.jpg",
       alt: en ? "Toyota bZ4X Touring fully electric taxi" : "Toyota bZ4X Touring -täyssähkötaksi",
       name: "Toyota bZ4X Touring",
       tag: en ? "Fully electric" : "Täyssähkö",
@@ -79,8 +77,7 @@ function FleetPage() {
       desc: "Pienempi esteetön taksi: 6 paikkaa tai 5 paikkaa + 1 pyörätuoli.",
     },
     {
-      img: "/fleet/FRM-524.jpg",
-      fallback: "/images/fleet-frm-524.jpg",
+      img: "/images/fleet-frm-524.jpg",
       alt: en ? "Accessible Ford Transit Custom van with wheelchair lift" : "Esteetön Ford Transit Custom -tila-auto pyörätuolihissillä",
       name: "Ford Transit Custom",
       tag: en ? "Accessible" : "Esteetön",
@@ -114,12 +111,6 @@ function FleetPage() {
                   <img
                     src={c.img}
                     alt={c.alt ?? `${c.name}, ${c.tag}`}
-                    ref={(el) => {
-                      if (el && c.fallback && el.complete && el.naturalWidth === 0) el.src = c.fallback;
-                    }}
-                    onError={(e) => {
-                      if (c.fallback && !e.currentTarget.src.endsWith(c.fallback)) e.currentTarget.src = c.fallback;
-                    }}
                     loading="lazy"
                     width={1280}
                     height={800}
