@@ -38,22 +38,27 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [canonical("/")],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "LocalBusiness",
-          name: "Omenaisen Taksit",
-          url: SITE_URL,
-          telephone: "+358403501515",
-          email: "taksi@omenainen.fi",
-          address: { "@type": "PostalAddress", streetAddress: "Puhjontie 17 A 17", addressLocality: "Kouvola", addressCountry: "FI" },
-          areaServed: ["Kouvola", "Kotka", "Hamina", "Iitti"].map((name) => ({ "@type": "City", name })),
-          openingHours: "Mo-Su 00:00-24:00",
-        }),
-      },
-    ],
+    // React 19 hydrates meta/link resources before regular head scripts, which
+    // makes it compare this JSON-LD script with the first meta tag. This static
+    // SEO data belongs in the SSR HTML and does not need a client-side fiber.
+    scripts: import.meta.env.SSR
+      ? [
+          {
+            type: "application/ld+json",
+            children: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "LocalBusiness",
+              name: "Omenaisen Taksit",
+              url: SITE_URL,
+              telephone: "+358403501515",
+              email: "taksi@omenainen.fi",
+              address: { "@type": "PostalAddress", streetAddress: "Puhjontie 17 A 17", addressLocality: "Kouvola", addressCountry: "FI" },
+              areaServed: ["Kouvola", "Kotka", "Hamina", "Iitti"].map((name) => ({ "@type": "City", name })),
+              openingHours: "Mo-Su 00:00-24:00",
+            }),
+          },
+        ]
+      : [],
   }),
   component: HomePage,
 });
